@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1238">
+<title>CFA | Dashboard Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b1f5e;--deep:#0f1238;--gold:#d4a73a;--gold-light:#f1d98f;--paper:#f6efdf;--card:#fffaf0;--ink:#241c12;--muted:#6b5d49;--line:#e2d3ac;--shadow:0 18px 48px rgba(15,18,56,.13}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Anek Bangla',Inter,sans-serif;background:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(184,83,46,.12) 1px,transparent 1.4px);background-size:18px 18px}
+header{background:linear-gradient(110deg,var(--deep),var(--navy));color:var(--gold-light);padding:22px 20px;box-shadow:0 5px 20px #0f123833}.head{max-width:1080px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;object-fit:cover;border:2px solid var(--gold);border-radius:50%;background:#fff}.brand{font:800 21px 'Noto Serif Bengali',serif}.brand small{display:block;font:500 12px Inter,sans-serif;letter-spacing:1.6px;color:#fff0c3;margin-top:3px}
+main{max-width:1080px;margin:46px auto;padding:0 20px 50px}.eyebrow{text-align:center;color:#946d20;font:700 12px Inter,sans-serif;letter-spacing:2.5px}.intro{text-align:center;margin:8px auto 32px}.intro h1{font:800 clamp(26px,5vw,40px) 'Noto Serif Bengali',serif;color:var(--deep);margin:0 0 8px}.intro p{color:var(--muted);font-size:16px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:285px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #d4a73a55;border-radius:50%;right:-55px;top:-60px;box-shadow:0 0 0 16px #d4a73a10,0 0 0 32px #d4a73a08}.symbol{width:54px;height:54px;border-radius:16px;background:#1b1f5e;color:var(--gold-light);display:grid;place-items:center;font-size:26px;margin-bottom:18px}.card h2{font:800 23px 'Noto Serif Bengali',serif;color:var(--deep);margin:0 0 6px}.sub{font:700 11px Inter,sans-serif;letter-spacing:1.5px;color:#9b762b;margin-bottom:12px}.card p{color:var(--muted);line-height:1.65;margin:0 0 22px}.action{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:linear-gradient(110deg,var(--deep),var(--navy));color:#fff0c3;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 7px 15px #0f123822;transition:transform .18s,box-shadow .18s}.action:hover{transform:translateY(-2px);box-shadow:0 10px 20px #0f123833}.note{margin:24px auto 0;max-width:850px;padding:14px 17px;border:1px solid #dfc98f;border-radius:13px;background:#fff6dc;color:#705a2a;font-size:14px;text-align:center}.back{text-align:center;margin-top:22px}.back a{color:var(--navy);font-weight:700;text-decoration:none}footer{text-align:center;color:#7c705e;font-size:12px;padding:0 15px 25px}
+@media(max-width:700px){main{margin:30px auto}.cards{grid-template-columns:1fr}.card{min-height:250px;padding:23px}.head{align-items:flex-start}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<img class="logo" src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA logo" onerror="this.style.display='none'">
+<div class="brand">বন্ধুত্বের স্মারক সমিতি<small>CHILDHOOD FRIENDS ASSOCIATION</small></div>
+</div></header>
+<main>
+<div class="eyebrow">CFA DIGITAL MANAGEMENT</div>
+<section class="intro"><h1>ড্যাশবোর্ড প্রিভিউ</h1><p>আপনার প্রয়োজনীয় Dashboard নির্বাচন করুন</p></section>
+<section class="cards" aria-label="Dashboard options">
+<article class="card">
+<div class="symbol" aria-hidden="true">▦</div>
+<h2>অ্যাডমিন ড্যাশবোর্ড</h2><div class="sub">ADMIN FINANCIAL DASHBOARD</div>
+<p>সমিতির আয়-ব্যয়, সদস্যদের জমা, সম্পত্তি ক্রয়ের পেমেন্ট, লেনদেন, রিপোর্ট ও হিসাব ব্যবস্থাপনার Preview।</p>
+<a class="action" href="./admin-dashboard.html?demo=1">অ্যাডমিন ড্যাশবোর্ড দেখুন <span aria-hidden="true">→</span></a>
+</article>
+<article class="card">
+<div class="symbol" aria-hidden="true">♙</div>
+<h2>মেম্বার ড্যাশবোর্ড</h2><div class="sub">MEMBER STATEMENT PORTAL</div>
+<p>সদস্যভিত্তিক মোট জমা, নির্ধারিত লক্ষ্য, বকেয়া, অগ্রগতি এবং Transaction History দেখার Preview।</p>
+<a class="action" href="./member-dashboard.html">মেম্বার ড্যাশবোর্ড দেখুন <span aria-hidden="true">→</span></a>
+</article>
+</section>
+<div class="note"><strong>Preview Notice:</strong> Admin Dashboard Demo Mode-এ খুলবে। Demo-র কোনো তথ্য বাস্তব হিসাব নয়। Member Portal বিদ্যমান API থেকে তথ্য পড়তে পারে; এটি উন্মুক্ত Portal, তাই লিংক পাওয়া যে কেউ সদস্যদের Statement দেখতে পারবেন।</div>
+<div class="back"><a href="./index.html">← CFA মূল ওয়েবসাইটে ফিরে যান</a></div>
+</main>
+<footer>© Childhood Friends Association · Digital Management Preview</footer>
+</body>
+</html>
