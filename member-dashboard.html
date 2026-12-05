@@ -35,7 +35,7 @@ async function loadData(){ $('updated').textContent='ডাটা আপডে�
 $('memberCards').addEventListener('click',e=>{const b=e.target.closest('[data-member]');if(b)loadStatement(b.getAttribute('data-member'),'all');});
 $('monthFilter').addEventListener('change',()=>{if(activeKey)loadStatement(activeKey,$('monthFilter').value);});
 $('closeBtn').addEventListener('click',()=>{$('statement').classList.add('hidden');activeKey='';});
-$('printBtn').addEventListener('click',()=>{if(activeKey)window.print();});
+$('printBtn').addEventListener('click',()=>{if(!activeKey)return;const m=members.find(x=>x.key===activeKey);const oldTitle=document.title;document.title='CFA-STATEMENT-'+(m?m.en.replace(/[^A-Za-z0-9]+/g,'-'):'Member');window.print();setTimeout(()=>{document.title=oldTitle;},1000);});
 loadData();
 })();
 </script></body></html>
