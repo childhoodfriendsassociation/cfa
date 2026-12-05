@@ -109,7 +109,7 @@ $('totalDeposits').textContent=money(depositTotal);$('totalTarget').textContent=
 const memberHtml=members.map(m=>{const target=m.shares*PER_SHARE_PRICE,paid=sums[m.key],due=target-paid,pct=target?Math.max(0,Math.min(100,paid/target*100)):0;return '<tr data-member="'+safeText(m.key)+'"><td><strong>'+safeText(m.bn)+'</strong><br><span class="muted">'+safeText(m.en)+'</span></td><td class="right">'+m.shares+'</td><td class="right">'+money(paid)+'</td><td class="right '+(due>0?'negative':'positive')+'">'+money(due)+'</td><td>'+pct.toFixed(1)+'%<div class="bar"><span style="width:'+pct.toFixed(2)+'%"></span></div><button class="detail-btn" type="button" data-open-member="'+safeText(m.key)+'">বিস্তারিত / Statement</button></td></tr>';}).join('');
 setRows('memberRows',memberHtml);
 dashboardState={sums,current,all:all.slice(),now,payments:payments.slice()};
-$('incomeTotal').textContent=money(depositTotal);$('expenseTotal').textContent='তথ্য পাওয়া যায়নি';$('netPosition').textContent='ব্যয়ের ডাটা প্রয়োজন';
+const propertyExpense=payments.reduce((a,p)=>a+p.amount,0);$('incomeTotal').textContent=money(depositTotal);$('expenseTotal').textContent=money(propertyExpense);$('netPosition').textContent=money(depositTotal-propertyExpense);
 renderMonthOptions();renderMonthContributions(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'));renderMonthlyChart();
 all.sort((a,b)=>(parseDate(b.date)?.getTime()||0)-(parseDate(a.date)?.getTime()||0));
 const recent=all.slice(0,20);$('transactionCount').textContent='মোট '+all.length+' টি member transaction · সর্বশেষ ২০টি দেখানো';
