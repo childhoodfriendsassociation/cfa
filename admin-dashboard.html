@@ -140,7 +140,7 @@ function renderPropertyTracker(){
 }
 function csvCell(value){const v=String(value??'');return '"'+v.replace(/"/g,'""')+'"';}
 function downloadCsv(filename,rows){
- const csv='\\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\\r\\n');
+ const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
