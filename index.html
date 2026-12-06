@@ -145,6 +145,14 @@ footer::after{content:"";display:block;height:20px;width:min(220px,70%);margin:1
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,167,58,.35)}
 @media(max-width:600px){.nav-menu{max-width:100%;overflow-x:auto;justify-content:flex-start;padding:0 6px;scrollbar-width:thin}.portal-nav-link{flex-shrink:0}body{padding-top:112px}header h2{font-size:24px}header h1{font-size:13px}.association-logo{width:86px;height:86px}.glass-marquee-track{font-size:13px}.nav-btn{font-size:11.5px;padding:4px 5px}th,td{padding:5px 6px;font-size:12px}}
 @media print{body{padding:0!important;-webkit-print-color-adjust:exact!important}.navbar,.top-widgets-bar,.modal-overlay,.admin-entry-panel,.complaint-box,footer,#loadingOverlay{display:none!important}.container{box-shadow:none!important;max-width:100%!important}.section-block{display:none!important}.section-block.active{display:block!important}.print-only-footer{display:block!important}}
+/* CFA directory contact visibility and mobile layout fix */
+#sec-directory .member-cards-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
+#sec-directory .member-card{min-width:0;align-items:flex-start;}
+#sec-directory .member-info{min-width:0;flex:1;overflow-wrap:anywhere;}
+#sec-directory .member-contact-links{width:100%;}
+#sec-directory .member-contact-link{display:flex;width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+#sec-directory .member-email-link span{overflow-wrap:anywhere;word-break:break-word;}
+@media(max-width:600px){#sec-directory .member-card{gap:9px;padding:14px 12px 18px;}#sec-directory .member-avatar{width:54px;height:54px;}#sec-directory .member-contact-link{font-size:12px;}}
 </style>
 
 <style id="cfa-responsive-polish">
@@ -561,6 +569,7 @@ const title=document.getElementById("dirTitle");
 if(title)title.textContent=currentLang==="bn"?"সদস্যদের ব্লাড ব্যাংক ও রক্তের গ্রুপ":"CFA Blood Bank & Blood Groups";
 }
 function openMemberPage(id){
+if(id==="sec-directory")renderMemberDirectory();
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 let target=document.getElementById(id);
 if(target){
