@@ -569,7 +569,7 @@ if(cached && Array.isArray(cached) && cached.length > 0){
   showLoading(true);
 }
 
-const fetchFreshData=()=>fetch(SCRIPT_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!Array.isArray(data))throw new Error("Invalid API response");return data;});
+const fetchFreshData=()=>{const request=()=>fetch(SCRIPT_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!Array.isArray(data))throw new Error("Invalid API response");return data;});return request().catch(()=>new Promise(resolve=>setTimeout(resolve,900)).then(request));};
 const req=window.__cfaEarly&&!window.__cfaEarlyUsed?(window.__cfaEarlyUsed=true,window.__cfaEarly.then(data=>Array.isArray(data)?data:fetchFreshData())):fetchFreshData();
 return req.then(data=>{if(!Array.isArray(data))throw new Error("Invalid API response");applyData(data);if(notice)notice.style.display="none";showLoading(false);return true;}).catch(error=>{
 console.error("CFA homepage Google Sheets API load failed:",error);
@@ -762,9 +762,13 @@ function fallbackLocation(){let b=document.getElementById("userLocation");if(b)b
 function fallbackWeather(){let b=document.getElementById("userWeather");if(b)b.textContent=langText[currentLang].weatherFail;}
 
 window.addEventListener('DOMContentLoaded',()=>{
-document.getElementById("inputDate").value=new Date().toISOString().split('T')[0];
-loadRandomQuote();updateLiveClockAndDate();setInterval(updateLiveClockAndDate,1000);
-fetchDeviceLocationAndWeather();applyLanguageStrings();fetchFromGoogleSheet();
+// Start the critical Google Sheets read first. Optional widgets must not block homepage account data.
+try{fetchFromGoogleSheet();}catch(error){console.error("CFA homepage API startup failed:",error);}
+try{const dateInput=document.getElementById("inputDate");if(dateInput)dateInput.value=new Date().toISOString().split('T')[0];}catch(error){console.warn("CFA date initialization failed:",error);}
+try{loadRandomQuote();}catch(error){console.warn("CFA quote initialization failed:",error);}
+try{updateLiveClockAndDate();setInterval(updateLiveClockAndDate,1000);}catch(error){console.warn("CFA clock initialization failed:",error);}
+try{fetchDeviceLocationAndWeather();}catch(error){console.warn("CFA location/weather initialization failed:",error);}
+try{applyLanguageStrings();}catch(error){console.warn("CFA language initialization failed:",error);}
 });
 </script>
 
