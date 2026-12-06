@@ -543,6 +543,7 @@ function toggleMembersDropdown(){
 const menu=document.getElementById("membersDropdown");
 const trigger=document.getElementById("membersMenuToggle");
 if(!menu||!trigger)return;
+renderMemberDirectory();
 const willOpen=!menu.classList.contains("show");
 menu.classList.toggle("show",willOpen);
 trigger.setAttribute("aria-expanded",String(willOpen));
@@ -569,11 +570,12 @@ const title=document.getElementById("dirTitle");
 if(title)title.textContent=currentLang==="bn"?"সদস্যদের ব্লাড ব্যাংক ও রক্তের গ্রুপ":"CFA Blood Bank & Blood Groups";
 }
 function openMemberPage(id){
-if(id==="sec-directory")renderMemberDirectory();
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 let target=document.getElementById(id);
 if(target){
-target.classList.add("active");activePageId=id;window.scrollTo({top:0,behavior:'smooth'});closeMembersDropdown();
+target.classList.add("active");
+if(id==="sec-directory")renderMemberDirectory();
+activePageId=id;window.scrollTo({top:0,behavior:'smooth'});closeMembersDropdown();
 if(id==="sec-payment")document.getElementById("pageDynamicTitle").textContent="Payment CFA";
 else if(memberKeys.some(k=>id===`sec-${k}`))document.getElementById("pageDynamicTitle").textContent=`${memberNames['bn'][id.replace("sec-","")]} Statement`;
 else if(id==="sec-directory"){document.getElementById("pageDynamicTitle").textContent="CFA Directory & Blood Bank";const dirTitle=document.getElementById("dirTitle");if(dirTitle)dirTitle.textContent=langText[currentLang].dirTitle;}
@@ -877,7 +879,8 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
   var link=document.getElementById('openCfaAdmin');
   if(link)link.addEventListener('click',openAdmin);
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-open'))window.closeCfaAdmin();});
-  if(location.hash==='#admin'&&link)openAdmin();
+  // Never auto-open the Admin Dashboard on page load or refresh.
+  // Admin opens only after an explicit click on the Admin navigation link.
 })();
 </script>
 
