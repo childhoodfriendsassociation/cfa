@@ -751,7 +751,7 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
   var frame=document.getElementById('cfaAdminFrame');
   function openAdmin(e){
     if(e)e.preventDefault();
-    if(!frame.getAttribute('srcdoc')) frame.srcdoc=adminDoc;
+    if(!frame.getAttribute('src')) frame.src='admin-dashboard.html';
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
