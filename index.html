@@ -219,7 +219,13 @@ button,a,input,select,textarea{max-width:100%}
 
 <nav class="navbar"><ul class="nav-menu">
 <li class="nav-item"><button class="nav-btn" onclick="showHomepage()">🏠 <span id="lblNavHome">হোম</span></button></li>
-<li class="nav-item"><button class="nav-btn" onclick="openMemberPage('sec-directory')"><span id="lblNavDirectory">🩸প্রোফাইল</span></button></li>
+<li class="nav-item" style="position:relative">
+<button class="nav-btn" id="membersMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleMembersDropdown()">👤 <span id="lblNavDirectory">প্রোফাইল ▾</span></button>
+<div class="dropdown-menu" id="membersDropdown" role="menu" style="right:auto;left:0">
+<button class="dropdown-item" type="button" role="menuitem" onclick="openMemberPage('sec-directory')">👥 <span id="lblDirectorySubmenu">সদস্যদের ডিরেক্টরি</span></button>
+<button class="dropdown-item" type="button" role="menuitem" onclick="openBloodBank()">🩸 <span id="lblBloodBankSubmenu">ব্লাড ব্যাংক / রক্তের গ্রুপ</span></button>
+</div>
+</li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="./member-dashboard.html" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>সদস্য ড্যাশবোর্ড</span></a></li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="#cfa-admin-dashboard" id="openCfaAdmin" aria-label="Admin Portal">🔐 <span>Admin</span></a></li>
 <li class="nav-item"><button class="nav-btn" onclick="window.print()">🖨️</button></li>
@@ -517,15 +523,40 @@ else document.getElementById("errorMsg").style.display="block";
 function logoutAdmin(){
 isAdminMode=false;globalAdminToken="";document.getElementById("discreteAdminBtn").style.display="inline-flex";document.getElementById("universalAdminPanel").style.display="none";document.getElementById("whatsappShareBtn").style.display="none";document.getElementById("messengerShareBtn").style.display="none";
 }
+function toggleMembersDropdown(){
+const menu=document.getElementById("membersDropdown");
+const trigger=document.getElementById("membersMenuToggle");
+if(!menu||!trigger)return;
+const willOpen=!menu.classList.contains("show");
+menu.classList.toggle("show",willOpen);
+trigger.setAttribute("aria-expanded",String(willOpen));
+}
+function closeMembersDropdown(){
+const menu=document.getElementById("membersDropdown");
+const trigger=document.getElementById("membersMenuToggle");
+if(menu)menu.classList.remove("show");
+if(trigger)trigger.setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",e=>{
+const item=e.target.closest(".nav-item");
+if(!item||!item.contains(document.getElementById("membersMenuToggle")))closeMembersDropdown();
+});
 function showHomepage(){
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 document.getElementById("sec-welcome").classList.add("active");document.getElementById("pageDynamicTitle").textContent="CFA Homepage";
+closeMembersDropdown();
+}
+function openBloodBank(){
+openMemberPage("sec-directory");
+document.getElementById("pageDynamicTitle").textContent="CFA Blood Bank";
+const title=document.getElementById("dirTitle");
+if(title)title.textContent=currentLang==="bn"?"সদস্যদের ব্লাড ব্যাংক ও রক্তের গ্রুপ":"CFA Blood Bank & Blood Groups";
 }
 function openMemberPage(id){
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 let target=document.getElementById(id);
 if(target){
-target.classList.add("active");activePageId=id;window.scrollTo({top:0,behavior:'smooth'});document.getElementById("membersDropdown").classList.remove("show");
+target.classList.add("active");activePageId=id;window.scrollTo({top:0,behavior:'smooth'});closeMembersDropdown();
 if(id==="sec-payment")document.getElementById("pageDynamicTitle").textContent="Payment CFA";
 else if(memberKeys.some(k=>id===`sec-${k}`))document.getElementById("pageDynamicTitle").textContent=`${memberNames['bn'][id.replace("sec-","")]} Statement`;
 else if(id==="sec-directory")document.getElementById("pageDynamicTitle").textContent="CFA Directory & Blood Bank";
