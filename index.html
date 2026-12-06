@@ -149,21 +149,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!impor
 <nav class="navbar"><ul class="nav-menu">
 <li class="nav-item"><button class="nav-btn" onclick="showHomepage()">🏠 <span id="lblNavHome">হোম</span></button></li>
 <li class="nav-item"><button class="nav-btn" onclick="openMemberPage('sec-directory')"><span id="lblNavDirectory">🩸প্রোফাইল</span></button></li>
-<li class="nav-item">
-<button class="nav-btn" onclick="toggleDropdown('membersDropdown')"><span>👥 <span id="lblNavMembers">সদস্যবৃন্দ</span> ▼</span></button>
-<div class="dropdown-menu" id="membersDropdown">
-<a class="dropdown-item" id="menu-awal" onclick="openMemberPage('sec-awal')"><img src="https://lh3.googleusercontent.com/d/1wdhnza5ir-4AoAeeUHigSFDqTyhBRP0u" alt="Awal" class="dropdown-avatar" loading="lazy"><span>আবদুল আউয়াল</span></a>
-<a class="dropdown-item" id="menu-arif" onclick="openMemberPage('sec-arif')"><img src="https://lh3.googleusercontent.com/d/1rOPNf63UPAyWRfySyZoP1CDPuNi-E3Nw" alt="Arif" class="dropdown-avatar" loading="lazy"><span>আরিফ হোসেন</span></a>
-<a class="dropdown-item" id="menu-babor" onclick="openMemberPage('sec-babor')"><img src="https://lh3.googleusercontent.com/d/1uyJ3ApI25MlpzaO8yFJrN0FlJUlGNmvl" alt="Babor" class="dropdown-avatar" loading="lazy"><span>বাবর পাটোয়ারী</span></a>
-<a class="dropdown-item" id="menu-babul" onclick="openMemberPage('sec-babul')"><img src="https://lh3.googleusercontent.com/d/1y2JphiW1wKr5_t6XdsmhfcGVELrJWRqA" alt="Babul" class="dropdown-avatar" loading="lazy"><span>বাবুল হোসেন</span></a>
-<a class="dropdown-item" id="menu-jasim" onclick="openMemberPage('sec-jasim')"><img src="https://lh3.googleusercontent.com/d/1ih18m7Smbmh4TvY0PX0JVFRccIyiTdEK" alt="Jasim" class="dropdown-avatar" loading="lazy"><span>জসিম উদ্দিন</span></a>
-<a class="dropdown-item" id="menu-main" onclick="openMemberPage('sec-main')"><img src="https://lh3.googleusercontent.com/d/1FJgD4Ok5r3ngr_Qk9hkSUJHRyI6X22XX" alt="Main" class="dropdown-avatar" loading="lazy"><span>মঈন উদ্দিন</span></a>
-<a class="dropdown-item" id="menu-saiem" onclick="openMemberPage('sec-saiem')"><img src="https://lh3.googleusercontent.com/d/1JX9M6oFguFV13c9gjIn25nDHqVjRk2uG" alt="Saiem" class="dropdown-avatar" loading="lazy"><span>মোঃ সায়েম</span></a>
-<a class="dropdown-item" id="menu-selim" onclick="openMemberPage('sec-selim')"><img src="https://lh3.googleusercontent.com/d/1KYVj70d6ZzR7L3aU8CFh6Txd7SaRoKs0" alt="Selim" class="dropdown-avatar" loading="lazy"><span>সেলিম পাটোয়ারী</span></a>
-<a class="dropdown-item" id="menu-sanawer" onclick="openMemberPage('sec-sanawer')"><img src="https://lh3.googleusercontent.com/d/1J-6-dkkBeQ5b9AeX6fq3supTllITWV6J" alt="Sanawer" class="dropdown-avatar" loading="lazy"><span>সানোয়ার কাদের</span></a>
-<a class="dropdown-item" onclick="openMemberPage('sec-payment')" style="font-weight:bold;color:var(--p);justify-content:center;" id="lblNavProperty">সম্পত্তির পরিশোধিত মূল্য</a>
-</div>
-</li>
+<li class="nav-item"><a class="nav-btn portal-nav-link" href="./member-dashboard.html" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>সদস্য ড্যাশবোর্ড</span></a></li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="#cfa-admin-dashboard" id="openCfaAdmin" aria-label="Admin Portal">🔐 <span>Admin</span></a></li>
 <li class="nav-item"><button class="nav-btn" onclick="window.print()">🖨️</button></li>
 <li class="nav-item"><button class="nav-btn" onclick="toggleDarkMode()">🌙</button></li>
