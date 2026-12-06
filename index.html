@@ -41,6 +41,11 @@ body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,1
 .nav-btn:hover{background:rgba(212,167,58,.2);color:#fff}
 .dropdown-menu{display:none;position:absolute;top:100%;right:-20px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:12px;box-shadow:0 14px 34px rgba(15,18,56,.4);min-width:210px;max-height:75vh;overflow-y:auto;z-index:1001;padding:6px 0}
 .dropdown-menu.show{display:block}
+.member-contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:7px;max-width:100%}
+.member-contact-link{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;color:var(--p);font-size:12px;font-weight:650;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+.member-contact-link span{text-decoration:underline;text-underline-offset:2px}
+.member-contact-link:hover{color:var(--gold)}
+.member-email-link span{overflow-wrap:anywhere;word-break:break-word}
 .dropdown-item{padding:8px 12px;display:flex;align-items:center;gap:8px;color:var(--p);text-decoration:none;font-size:13.5px;font-weight:700;cursor:pointer;border-bottom:1px solid var(--border)}
 .dropdown-item:hover{background:rgba(27,31,94,.1);color:var(--p)!important}
 .dropdown-avatar,.custom-select-avatar,.summary-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff;flex-shrink:0}
@@ -169,6 +174,9 @@ button,a,input,select,textarea{max-width:100%}
  .navbar{height:54px;justify-content:flex-start;padding:0 6px}
  .nav-menu{width:100%;max-width:none;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:4px;padding:0 4px 3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
  .nav-menu>li{flex:0 0 auto}
+ .dropdown-menu{position:fixed;top:60px;left:8px;right:auto;width:min(270px,calc(100vw - 16px));min-width:0;max-height:calc(100vh - 72px);overflow-y:auto;z-index:1100}
+ .member-contact-links{gap:6px}
+ .member-contact-link{font-size:12px}
  .nav-btn{min-height:38px;font-size:12px;padding:6px 9px}
  .top-widgets-bar{top:54px;height:54px;padding:7px 8px 0}
  .top-widgets-inner{gap:6px;max-width:none}
@@ -503,7 +511,7 @@ let grid=document.getElementById("memberCardsGrid");if(!grid)return;
 let html="";
 memberKeys.forEach(k=>{
 let name=memberNames[currentLang][k],info=memberDirectory[k];
-html+=`<div class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar"><div class="member-info"><h4>${name}</h4><p>${info.role[currentLang]}</p><span class="blood-badge">🩸 Group: ${info.blood}</span></div><div class="card-actions"><a href="mailto:${info.email}" class="action-icon-btn">${gmailSvgIcon}</a><a href="${info.fb}" target="_blank" rel="noopener noreferrer" class="action-icon-btn">${fbSvgIcon}</a></div></div>`;
+html+=`<div class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar"><div class="member-info"><h4>${name}</h4><p>${info.role[currentLang]}</p><span class="blood-badge">🩸 Group: ${info.blood}</span><div class="member-contact-links"><a href="mailto:${info.email}" class="member-contact-link member-email-link" aria-label="Email ${name}">✉️ <span>${info.email}</span></a><a href="${info.fb}" class="member-contact-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile of ${name}">f <span>Facebook Profile</span></a></div></div></div>`;
 });
 grid.innerHTML=html;
 }
