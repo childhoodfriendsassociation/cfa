@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700;800&display=swap" rel="stylesheet">
 <script>
-window.__cfaEarly=fetch("https://script.google.com/macros/s/AKfycbwJTtTE3XYTGjw5nADnZDbPumt2DKuVLGx4BzWB5_yOSZPfMVb9m7GyINiBeRYaAwQ/exec").then(r=>{if(!r.ok)throw new Error();return r.json();}).catch(()=>{});
+window.__cfaEarly=fetch("https://script.google.com/macros/s/AKfycbwJTtTE3XYTGjw5nADnZDbPumt2DKuVLGx4BzWB5_yOSZPfMVb9m7GyINiBeRYaAwQ/exec",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>Array.isArray(data)?data:null).catch(error=>{console.warn("CFA early API request failed; retrying on demand.",error);return null;});
 </script>
 <style>
 :root{--p:#1b1f5e;--pd:#0f1238;--acc:#b8532e;--bg:#f6efdf;--card:#fffaf0;--txt:#241c12;--muted:#6b5d49;--border:#e2d3ac;--thbg:#1b1f5e;--tht:#f1d98f;--gold:#d4a73a;--goldl:#f1d98f;--ink:#1b1f5e;--terra:#b8532e;
@@ -569,8 +569,10 @@ if(cached && Array.isArray(cached) && cached.length > 0){
   showLoading(true);
 }
 
-const req=window.__cfaEarly&&!window.__cfaEarlyUsed?(window.__cfaEarlyUsed=true,window.__cfaEarly):fetch(SCRIPT_URL).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
-return req.then(data=>{applyData(data);if(notice)notice.style.display="none";showLoading(false);return true;}).catch(()=>{
+const fetchFreshData=()=>fetch(SCRIPT_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{if(!Array.isArray(data))throw new Error("Invalid API response");return data;});
+const req=window.__cfaEarly&&!window.__cfaEarlyUsed?(window.__cfaEarlyUsed=true,window.__cfaEarly.then(data=>Array.isArray(data)?data:fetchFreshData())):fetchFreshData();
+return req.then(data=>{if(!Array.isArray(data))throw new Error("Invalid API response");applyData(data);if(notice)notice.style.display="none";showLoading(false);return true;}).catch(error=>{
+console.error("CFA homepage Google Sheets API load failed:",error);
 showLoading(false);
 const loadingTxt=document.getElementById("loadingTxt");
 if(loadingTxt)loadingTxt.textContent=currentLang==='bn'?"⚠️ ডাটা লোড ব্যর্থ।":"⚠️ Failed to load data.";
