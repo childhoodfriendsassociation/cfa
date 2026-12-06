@@ -559,7 +559,7 @@ if(target){
 target.classList.add("active");activePageId=id;window.scrollTo({top:0,behavior:'smooth'});closeMembersDropdown();
 if(id==="sec-payment")document.getElementById("pageDynamicTitle").textContent="Payment CFA";
 else if(memberKeys.some(k=>id===`sec-${k}`))document.getElementById("pageDynamicTitle").textContent=`${memberNames['bn'][id.replace("sec-","")]} Statement`;
-else if(id==="sec-directory")document.getElementById("pageDynamicTitle").textContent="CFA Directory & Blood Bank";
+else if(id==="sec-directory"){document.getElementById("pageDynamicTitle").textContent="CFA Directory & Blood Bank";const dirTitle=document.getElementById("dirTitle");if(dirTitle)dirTitle.textContent=langText[currentLang].dirTitle;}
 }
 }
 function adjustAdminFormFields(){
