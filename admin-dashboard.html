@@ -14,6 +14,70 @@ button,input{font:inherit}.topbar{background:linear-gradient(110deg,var(--deep),
 .expense-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.expense-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.expense-form label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}.expense-form input,.expense-form select,.expense-form textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.expense-form textarea{min-height:70px;resize:vertical}.expense-form .wide{grid-column:1/-1}.action-btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}.action-btn:disabled{opacity:.5;cursor:not-allowed}.soft-btn{border:1px solid var(--gold);background:#fff8e8;color:var(--navy);border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}.local-tag{display:inline-block;background:#fff0df;color:#8a3d1e;border:1px solid #e5bd9d;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700}.property-progress{height:13px;background:#e8dfcc;border-radius:99px;overflow:hidden;margin:12px 0}.property-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--gold));width:0}.report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.report-kpi{padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff5df}.report-kpi strong{display:block;font:700 16px Inter,sans-serif;color:var(--navy);margin-top:5px}.expense-msg{font-size:13px;color:var(--green);min-height:18px}.expense-msg.error{color:var(--red)}@media(max-width:700px){.expense-grid{grid-template-columns:1fr}.expense-form{grid-template-columns:1fr}.expense-form .wide{grid-column:auto}.report-kpis{grid-template-columns:1fr 1fr}}@media print{@page{size:A4 portrait;margin:14mm}body{background:#fff!important;color:#111!important;font-family:'Anek Bangla',sans-serif!important}.topbar,body>main:not(#dashboardView),#dashboardView>.demo-banner,#dashboardView>.welcome,#dashboardView>.grid,#dashboardView>.two-col,#dashboardView>section:not(#memberDetailPanel),#dashboardView>.notice,footer{display:none!important}#dashboardView{display:block!important;max-width:none!important;margin:0!important;padding:0!important}#memberDetailPanel{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}#memberDetailPanel .panel-head:first-child{display:block!important;border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:14px}#memberDetailPanel .statement-tools,#closeDetailBtn,#printStatementBtn{display:none!important}#memberDetailPanel h2{color:#111!important}#memberDetailPanel .detail-grid{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}#memberDetailPanel .detail-stat{background:#fff!important;border:1px solid #999!important;break-inside:avoid}#memberDetailPanel .detail-stat strong{color:#111!important;font-size:12pt!important}#memberDetailPanel .table-wrap{overflow:visible!important;border:1px solid #999!important}#memberDetailPanel table{width:100%!important;white-space:normal!important;font-size:9pt!important}#memberDetailPanel th{background:#eee!important;color:#111!important;border:1px solid #999!important}#memberDetailPanel td{border:1px solid #bbb!important;color:#111!important}#memberDetailPanel .notice{background:#fff!important;border:1px solid #aaa!important;color:#333!important;margin-top:12px!important}#memberDetailPanel tr{break-inside:avoid}#memberDetailPanel .muted{color:#333!important}}@media(max-width:700px){.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}@media(max-width:520px){.topbar{padding:13px}.top-inner,.welcome{align-items:flex-start;flex-direction:column}.brand{font-size:16px}.brand-logo{width:40px;height:40px}.welcome h1{font-size:22px}.grid{gap:9px}.card{padding:13px}.metric{font-size:19px}.panel-head{align-items:flex-start;flex-direction:column}.search{min-width:0;width:100%}}
 </style>
+
+<style id="cfa-responsive-polish">
+html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,svg,video{max-width:100%}
+button,a,input,select,textarea{max-width:100%}
+.wrap{width:min(100%,1220px)}
+.card,.panel,.detail-stat{min-width:0}
+.table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+table{min-width:max-content}
+@media(min-width:1100px){
+ .wrap{padding-left:24px;padding-right:24px}
+ .grid{gap:16px}
+ .card{padding:20px}
+ .panel{padding:20px}
+}
+@media(max-width:850px){
+ .wrap{padding-left:13px;padding-right:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two-col,.analytics-grid,.expense-grid{grid-template-columns:1fr}
+ .panel-head{align-items:flex-start;flex-wrap:wrap}
+ .tools,.statement-tools{width:100%}
+}
+@media(max-width:600px){
+ .topbar{padding:12px}
+ .top-inner{align-items:flex-start;flex-direction:column;gap:10px}
+ .brand{font-size:17px;min-width:0}
+ .brand-logo{width:42px;height:42px}
+ .top-actions{width:100%}
+ .top-actions .btn{flex:1 1 auto;text-align:center}
+ .wrap{margin:16px auto;padding:0 10px 28px}
+ .welcome{align-items:flex-start;flex-direction:column;gap:8px}
+ .welcome h1{font-size:22px;line-height:1.35}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:12px}
+ .metric{font-size:clamp(16px,4.5vw,21px)}
+ .metric-label,.metric-note{font-size:11px}
+ .panel{margin-top:13px;padding:12px}
+ .panel-head{gap:9px}
+ .panel h2{font-size:16px}
+ .search{min-width:0;width:100%}
+ .tools>*{flex:1 1 130px;min-width:0}
+ .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .detail-stat{padding:9px}
+ .detail-stat strong{font-size:14px;overflow-wrap:anywhere}
+ .chart-row{grid-template-columns:70px minmax(0,1fr) 82px;gap:6px;font-size:11px}
+ .expense-form{grid-template-columns:1fr}
+ .expense-form .wide{grid-column:auto}
+ .report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ .wrap{padding-left:8px;padding-right:8px}
+ .grid{gap:7px}
+ .card{padding:10px}
+ .metric{font-size:16px}
+ .metric-label{font-size:10px}
+ .detail-grid{gap:6px}
+ .detail-stat strong{font-size:13px}
+ .top-actions .btn{font-size:12px;padding:7px 9px}
+ th,td{padding:8px 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="top-inner"><div class="brand"><img class="brand-logo" src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" loading="eager" referrerpolicy="no-referrer"><span class="brand-copy">বন্ধুত্বের স্মারক সমিতি<small>Childhood Friends Association · Admin Office</small></span></div><div class="top-actions"><a class="btn secondary" href="./member-dashboard.html" style="text-decoration:none">সদস্যদের হিসাব</a><a class="btn secondary" href="./index.html" style="text-decoration:none">মূল Website</a><button class="btn hidden" id="refreshBtn" type="button">↻ Refresh</button><button class="btn hidden" id="logoutBtn" type="button">Logout</button></div></div></header>
