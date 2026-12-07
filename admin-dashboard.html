@@ -103,6 +103,7 @@ table{min-width:max-content}
 <section class="card panel" id="bankActivityPanel"><div class="panel-head"><div><h2>Bank & Payment Channel Activity · ব্যাংক লেনদেনের সারাংশ</h2><div class="muted">API transaction-এ থাকা Bank From / Bank To field অনুযায়ী flow summary</div></div><span class="local-tag">RECORDED FLOWS</span></div><div class="report-kpis"><div class="report-kpi"><span class="metric-label">মোট রেকর্ডকৃত Transaction</span><strong id="bankFlowCount">—</strong></div><div class="report-kpi"><span class="metric-label">From Field-এ রেকর্ডকৃত Amount</span><strong id="bankFromTotal">—</strong></div><div class="report-kpi"><span class="metric-label">To Field-এ রেকর্ডকৃত Amount</span><strong id="bankToTotal">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>Bank / Channel</th><th class="right">From · Outgoing (BDT)</th><th class="right">To · Incoming (BDT)</th><th class="right">Record Count</th></tr></thead><tbody id="bankActivityRows"><tr><td colspan="4">API থেকে তথ্য লোড হচ্ছে…</td></tr></tbody></table></div><div class="notice">এটি শুধু API-র Bank From / Bank To লেখা অনুযায়ী লেনদেনের পরিমাণ। Opening Balance, bank statement বা account reconciliation তথ্য API-তে না থাকায় এখানে প্রকৃত ব্যাংক/ক্যাশ Balance দেখানো হচ্ছে না।</div></section>
 <section class="two-col panel" id="forecastAndChecks"><section class="card"><div class="panel-head"><h2>Financial Forecast · সম্ভাব্য আর্থিক পূর্বাভাস</h2><span class="muted">শেষ ৩টি ক্যালেন্ডার মাসের গড়</span></div><div class="report-kpis"><div class="report-kpi"><span class="metric-label">গড় মাসিক Income</span><strong id="forecastIncome">—</strong></div><div class="report-kpi"><span class="metric-label">গড় মাসিক Property Expense</span><strong id="forecastExpense">—</strong></div><div class="report-kpi"><span class="metric-label">গড় মাসিক Net</span><strong id="forecastNet">—</strong></div></div><div class="finance-stat"><span class="metric-label">৬ মাসের Indicative Net Projection</span><strong id="forecastSixMonth">—</strong></div><div class="notice">এটি কেবল সর্বশেষ ৩ মাসের API transaction-এর গড় ধরে তৈরি একটি indicative estimate; ভবিষ্যৎ জমা বা ব্যয়ের নিশ্চয়তা নয়। পর্যাপ্ত মাসভিত্তিক তথ্য না থাকলে অনুমান সীমিত হতে পারে।</div></section><section class="card"><div class="panel-head"><h2>Transaction Review Checks · এন্ট্রি যাচাই</h2><span class="muted">Read-only checks</span></div><div class="finance-stat"><span class="metric-label">Duplicate Reference (সম্ভাব্য ডুপ্লিকেট)</span><strong id="duplicateRefs">—</strong></div><div class="finance-stat"><span class="metric-label">Missing Reference / Date</span><strong id="incompleteEntries">—</strong></div><div class="finance-stat"><span class="metric-label">Total API Records Reviewed</span><strong id="reviewedEntries">—</strong></div><div class="notice">এগুলো সম্ভাব্য Data Quality warning; একই Reference একাধিকবার থাকা মানেই নিশ্চিত ভুল নয়। API-তে creator, edit history বা timestamp না থাকায় এটি পূর্ণ Audit Log নয়।</div></section></section>
 <section class="card panel detail-panel hidden" id="memberDetailPanel"><div class="panel-head"><div><h2 id="detailMemberTitle">সদস্যের বিস্তারিত হিসাব</h2><div class="muted" id="detailMemberSubtitle">Individual member statement</div></div><div class="statement-tools"><label class="muted" for="statementMonth">মাস নির্বাচন</label><select id="statementMonth"><option value="all">সব মাস</option></select><button class="soft-btn" id="exportMemberLedgerBtn" type="button">Export CSV</button><button class="print-btn" id="printStatementBtn" type="button">Print / Save PDF</button><button class="detail-btn" id="closeDetailBtn" type="button">বন্ধ করুন</button></div></div><div class="detail-grid"><div class="detail-stat"><span class="muted">মোট জমা · Total Paid</span><strong id="detailPaid">—</strong></div><div class="detail-stat"><span class="muted">নির্ধারিত মূল্য · Target</span><strong id="detailTarget">—</strong></div><div class="detail-stat"><span class="muted">বকেয়া · Remaining Due</span><strong id="detailDue">—</strong></div><div class="detail-stat"><span class="muted">মোট অগ্রগতি · Progress</span><strong id="detailProgress">—</strong></div></div><div class="panel-head"><h2>লেনদেনের বিবরণ · Transaction History</h2><span class="muted" id="statementSummary"></span></div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>Reference</th><th>Bank From</th><th>Bank To</th><th class="right">জমা (BDT)</th><th>Receipt</th></tr></thead><tbody id="detailTransactionRows"><tr><td colspan="5">সদস্য নির্বাচন করুন</td></tr></tbody></table></div><div class="notice">এই Statement বিদ্যমান API থেকে পাওয়া Transaction History-এর ভিত্তিতে তৈরি। API-তে না থাকা পুরোনো লেনদেন এখানে দেখানো সম্ভব নয়।</div></section>
+<section class="card panel" id="memberReceiptArchive"><div class="panel-head"><div><h2>Member Contribution Receipts · সকল সদস্যের জমার রসিদ</h2><span class="muted">প্রত্যেক সদস্যের আলাদা Folder-সহ</span></div><button class="soft-btn" id="downloadMemberZipBtn" type="button">Download All Members&#39; Receipts (ZIP)</button></div><p class="muted" id="memberZipStatus" role="status" aria-live="polite">সর্বশেষ Member Transaction data লোড করে ZIP Download করুন।</p></section>
 <section class="card panel"><div class="panel-head"><div><h2>সাম্প্রতিক Transaction</h2><span class="muted" id="transactionCount"></span></div><button class="soft-btn" id="exportFinanceCsvBtn" type="button">Export Full Finance CSV</button></div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>সদস্য</th><th>Reference</th><th>Bank From</th><th>Bank To</th><th class="right">Amount (BDT)</th></tr></thead><tbody id="transactionRows"></tbody></table></div></section>
 
 <section class="card panel" id="expenseManager">
@@ -130,7 +131,7 @@ table{min-width:max-content}
  <div class="panel-head" style="margin-top:22px"><h2>Monthly Financial Report · মাসিক আয়-ব্যয়ের রিপোর্ট</h2><div class="tools"><label class="muted" for="expenseReportMonth">মাস</label><input id="expenseReportMonth" class="month-select" type="month"><button class="soft-btn" id="printExpenseReport" type="button">Print Report</button></div></div>
  <div class="report-kpis"><div class="report-kpi"><span class="metric-label">Member Income · সদস্য জমা</span><strong id="reportIncome">—</strong></div><div class="report-kpi"><span class="metric-label">Property Expense · জমি ক্রয়</span><strong id="reportExpense">—</strong></div><div class="report-kpi"><span class="metric-label">Net Position · আয় − ব্যয়</span><strong id="reportNet">—</strong></div></div>
  <div class="muted">Net Position হলো API-তে থাকা মোট সদস্য জমা থেকে সম্পত্তি পরিশোধ বাদ দিয়ে পাওয়া হিসাব; এটি ব্যাংক স্টেটমেন্ট-যাচাইকৃত Cash Balance নয়।</div>
- <div class="panel-head" style="margin-top:20px"><h2>Property Expense Register · সম্পত্তি ক্রয়ের ব্যয়ের তালিকা</h2><span class="muted" id="expenseCount">0 entries</span></div>
+ <div class="panel-head" style="margin-top:20px"><div><h2>Property Expense Register · সম্পত্তি ক্রয়ের ব্যয়ের তালিকা</h2><span class="muted" id="expenseCount">0 entries</span></div><div class="tools"><button class="soft-btn" id="downloadExpenseZipBtn" type="button">Download All Expense Receipts (ZIP)</button></div></div><p class="muted" id="expenseZipStatus" role="status" aria-live="polite" style="margin:8px 0"></p>
  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Reason / বিবরণ</th><th>Bank From</th><th>Bank To</th><th class="right">Amount (BDT)</th><th>Receipt</th></tr></thead><tbody id="expenseRows"><tr><td colspan="7">API থেকে ডাটা লোড হচ্ছে…</td></tr></tbody></table></div>
 </section>
 <div class="notice">তথ্য বিদ্যমান Google Apps Script Read API থেকে পড়া এবং বিদ্যমান save_transaction action দিয়ে লেখা হয়। Member target = Income; sec-payment target = Property Expense। সর্বশেষ হিসাব দেখতে Refresh চাপুন।</div>
@@ -284,6 +285,124 @@ function printExpenseReceipt(index){
  const doc='<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>'+safeText(receiptNo)+'</title><style>*{box-sizing:border-box}body{margin:0;padding:22px;background:#f2f0eb;color:#20243a;font:14px Arial,sans-serif}.receipt{max-width:680px;margin:12px auto;background:#fff;padding:34px 38px;border:1px solid #d8d2c5}.brand{border-bottom:4px solid #d4a73a;padding-bottom:18px}.brand h1{color:#171b50;margin:0}.meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e4e0d8;margin-top:22px}.meta div{padding:12px;border-bottom:1px solid #e4e0d8}.meta label{display:block;color:#727789;font-size:10px}.meta strong{font-size:13px}.amount{margin-top:18px;padding:18px;background:#f7f4eb;border-left:5px solid #d4a73a;display:flex;justify-content:space-between}.amount strong{font-size:22px}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:58px}.sign{border-top:1px solid #737789;padding-top:8px;text-align:center;font-size:11px}.foot{margin-top:28px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:10px}.actions{text-align:center;margin:20px}@page{size:A4 portrait;margin:12mm}@media print{body{padding:0;background:#fff}.receipt{margin:0;border:0}.actions{display:none}}</style></head><body><main class="receipt"><header class="brand"><h1>বন্ধুত্বের স্মারক সমিতি</h1><div>Childhood Friends Association · Property Expense Voucher</div></header><h2>সম্পত্তি ক্রয় / পরিশোধের রসিদ</h2><section class="meta"><div><label>Receipt Number</label><strong>'+safeText(receiptNo)+'</strong></div><div><label>Transaction Reference</label><strong>'+safeText(x.ref||'—')+'</strong></div><div><label>Payment Date</label><strong>'+safeText(x.date)+'</strong></div><div><label>Bank From</label><strong>'+safeText(x.bankFrom||'—')+'</strong></div><div><label>Bank To</label><strong>'+safeText(x.bankTo||'—')+'</strong></div><div style="grid-column:1/-1"><label>Reason / বিবরণ</label><strong>'+safeText(x.description||'সম্পত্তি ক্রয়/পরিশোধ')+'</strong></div></section><div class="amount"><span>Total Property Expense</span><strong>'+money(x.amount)+'</strong></div>'+cfaStampMarkup('Paid',1)+'<section class="signatures"><div class="sign">Prepared By / প্রস্তুতকারী</div><div class="sign">Reviewed & Approved By / যাচাইকারী</div></section><footer class="foot">Generated '+generatedAt+' · Based on existing CFA Google Sheets API record</footer></main><div class="actions"><button onclick="window.print()">Print / Save PDF</button></div></body></html>';
  w.document.open();w.document.write(doc);w.document.close();w.focus();
 }
+
+async function loadReceiptZipLibraries(){
+ await loadReceiptLibrary('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>typeof html2canvas==='function');
+ await loadReceiptLibrary('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));
+ await loadReceiptLibrary('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',()=>typeof JSZip!=='undefined');
+}
+function loadReceiptLibrary(src,test){
+ if(test())return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src=src;
+  script.onload=()=>test()?resolve():reject(new Error('লাইব্রেরি চালু হয়নি'));
+  script.onerror=()=>reject(new Error('লাইব্রেরি লোড করা যায়নি'));
+  document.head.appendChild(script);
+ });
+}
+function memberReceiptMarkupForZip(t,m,rows){
+ const receiptNo=memberReceiptNumber(t,m,rows),generatedAt=new Date().toLocaleString('en-GB');
+ return '<div style="width:720px;background:#fff;color:#20243a;padding:34px 38px;border:1px solid #d8d2c5;font:14px Arial,sans-serif;box-sizing:border-box">'+
+ '<header style="border-bottom:4px solid #d4a73a;padding-bottom:18px"><h1 style="color:#171b50;margin:0;font-size:25px">বন্ধুত্বের স্মারক সমিতি</h1><div>Childhood Friends Association · Member Contribution Receipt</div></header>'+
+ '<h2 style="margin:24px 0 14px">সদস্যের জমার রসিদ</h2>'+
+ '<section style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e4e0d8;margin-top:22px">'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Receipt Number</small><br><strong style="font-size:14px">'+safeText(receiptNo)+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Payment Date</small><br><strong>'+safeText(t.date)+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Member</small><br><strong>'+safeText(m.bn)+' · '+safeText(m.en)+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Transaction Reference</small><br><strong>'+safeText(t.ref||'—')+'</strong></div>'+
+ '<div style="padding:12px"><small>Bank From</small><br><strong>'+safeText(t.bankFrom||'—')+'</strong></div>'+
+ '<div style="padding:12px"><small>Bank To</small><br><strong>'+safeText(t.bankTo||'—')+'</strong></div></section>'+
+ '<div style="margin-top:18px;padding:18px;background:#f7f4eb;border-left:5px solid #d4a73a;display:flex;justify-content:space-between"><span>Total Received</span><strong style="font-size:22px">'+money(t.amount)+'</strong></div>'+
+ cfaStampMarkup('Received',1)+
+ '<footer style="margin-top:22px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:10px">Generated '+generatedAt+' · Based on existing CFA Google Sheets API record</footer></div>';
+}
+function expenseReceiptMarkupForZip(x,index){
+ const receiptNo=propertyReceiptNumber(index),generatedAt=new Date().toLocaleString('en-GB');
+ return '<div style="width:720px;background:#fff;color:#20243a;padding:34px 38px;border:1px solid #d8d2c5;font:14px Arial,sans-serif;box-sizing:border-box">'+
+ '<header style="border-bottom:4px solid #d4a73a;padding-bottom:18px"><h1 style="color:#171b50;margin:0;font-size:25px">বন্ধুত্বের স্মারক সমিতি</h1><div>Childhood Friends Association · Property Expense Voucher</div></header>'+
+ '<h2 style="margin:24px 0 14px">সম্পত্তি ক্রয় / পরিশোধের রসিদ</h2>'+
+ '<section style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e4e0d8;margin-top:22px">'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Receipt Number</small><br><strong>'+safeText(receiptNo)+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Transaction Reference</small><br><strong>'+safeText(x.ref||'—')+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Payment Date</small><br><strong>'+safeText(x.date)+'</strong></div>'+
+ '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Bank From</small><br><strong>'+safeText(x.bankFrom||'—')+'</strong></div>'+
+ '<div style="padding:12px"><small>Bank To</small><br><strong>'+safeText(x.bankTo||'—')+'</strong></div>'+
+ '<div style="padding:12px;grid-column:1/-1"><small>Reason / বিবরণ</small><br><strong>'+safeText(x.description||'সম্পত্তি ক্রয়/পরিশোধ')+'</strong></div></section>'+
+ '<div style="margin-top:18px;padding:18px;background:#f7f4eb;border-left:5px solid #d4a73a;display:flex;justify-content:space-between"><span>Total Property Expense</span><strong style="font-size:22px">'+money(x.amount)+'</strong></div>'+
+ cfaStampMarkup('Paid',1)+
+ '<section style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:30px;text-align:center"><div style="border-top:1px solid #737789;padding-top:8px">Prepared By / প্রস্তুতকারী</div><div style="border-top:1px solid #737789;padding-top:8px">Reviewed & Approved By / যাচাইকারী</div></section>'+
+ '<footer style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:10px">Generated '+generatedAt+' · Based on existing CFA Google Sheets API record</footer></div>';
+}
+async function renderReceiptPdfIntoZip(holder,markup,JsPDF,filename,zipFolder){
+ holder.innerHTML=markup;
+ await document.fonts.ready;
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ const element=holder.firstElementChild,rect=element&&element.getBoundingClientRect();
+ if(!element||rect.width<700||rect.height<150)throw new Error('Receipt layout did not render: '+filename);
+ const canvas=await html2canvas(element,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,width:720,height:Math.ceil(rect.height),windowWidth:Math.max(720,document.documentElement.clientWidth),windowHeight:Math.max(1200,Math.ceil(rect.height)+100),scrollX:0,scrollY:0});
+ if(!canvas||canvas.width<1000||canvas.height<200)throw new Error('Receipt image capture failed: '+filename);
+ const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let ink=0;
+ for(let p=0;p<pixels.length;p+=64){if(pixels[p]<242||pixels[p+1]<242||pixels[p+2]<242)ink++;if(ink>120)break;}
+ if(ink<120)throw new Error('Receipt capture is blank: '+filename);
+ const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+ const maxW=198,maxH=285,scale=Math.min(maxW/canvas.width,maxH/canvas.height),w=canvas.width*scale,h=canvas.height*scale;
+ pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',(210-w)/2,6+(maxH-h)/2,w,h,undefined,'FAST');
+ const blob=pdf.output('blob');if(!blob||blob.size<5000)throw new Error('Generated PDF is empty: '+filename);
+ zipFolder.file(filename,blob);
+}
+async function downloadAllMemberReceiptsZip(){
+ const button=$('downloadMemberZipBtn'),status=$('memberZipStatus');
+ if(!dashboardState||!Array.isArray(dashboardState.all)){status.textContent='প্রথমে Refresh করে Member Transaction data লোড করুন।';return;}
+ const total=dashboardState.all.length;if(!total){status.textContent='কোনো Member Contribution Receipt পাওয়া যায়নি।';return;}
+ if(!confirm(total+'টি Member Contribution Receipt PDF তৈরি করে প্রত্যেক সদস্যের আলাদা Folder-সহ Master ZIP ডাউনলোড করবেন?'))return;
+ button.disabled=true;const oldLabel=button.textContent,holder=document.createElement('div');
+ holder.style.cssText='position:fixed;left:0;top:0;width:720px;display:block;visibility:visible;opacity:1;background:#fff;color:#20243a;z-index:2147483647;pointer-events:none;transform:none;contain:layout style;';
+ document.body.appendChild(holder);
+ try{
+  status.textContent='PDF ও ZIP লাইব্রেরি প্রস্তুত করা হচ্ছে…';await loadReceiptZipLibraries();
+  const zip=new JSZip(),JsPDF=window.jspdf.jsPDF;let done=0;
+  for(const member of members){
+   const rows=dashboardState.all.filter(x=>x.member===member.bn).slice().sort((a,b)=>(parseDate(b.date)?.getTime()||0)-(parseDate(a.date)?.getTime()||0));
+   const folder=zip.folder(member.en.replace(/[^a-z0-9 _-]/gi,'').trim().replace(/\s+/g,'_'));
+   if(!rows.length){folder.file('README.txt','এই সদস্যের জন্য বর্তমানে কোনো জমার Transaction Receipt পাওয়া যায়নি।');continue;}
+   for(let i=0;i<rows.length;i++){
+    const t=rows[i],receiptNo=memberReceiptNumber(t,member,rows),safeRef=String(t.ref||receiptNo).replace(/[^a-z0-9_-]/gi,'_').slice(0,50);
+    await renderReceiptPdfIntoZip(holder,memberReceiptMarkupForZip(t,member,rows),JsPDF,String(i+1).padStart(3,'0')+'_'+safeRef+'.pdf',folder);
+    done++;status.textContent='Member Receipt PDF তৈরি হচ্ছে… '+done+' / '+total+' · '+member.en;
+   }
+  }
+  status.textContent='Master ZIP ফাইল তৈরি হচ্ছে…';
+  const archive=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+  const url=URL.createObjectURL(archive),a=document.createElement('a');a.href=url;a.download='CFA-Member-Contribution-Receipts-By-Member.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.textContent='সফল! '+done+'টি Member Contribution Receipt PDF, '+members.length+'টি সদস্যের আলাদা Folder-সহ ZIP তৈরি হয়েছে।';
+ }catch(error){console.error('CFA member receipt ZIP export failed',error);status.textContent='ZIP তৈরি করা যায়নি: '+(error&&error.message?error.message:'অজানা সমস্যা')+'. ইন্টারনেট সংযোগ ও Browser download permission পরীক্ষা করুন।';}
+ finally{holder.remove();button.disabled=false;button.textContent=oldLabel;}
+}
+async function downloadAllExpenseReceiptsZip(){
+ const button=$('downloadExpenseZipBtn'),status=$('expenseZipStatus');
+ if(!dashboardState||!Array.isArray(dashboardState.payments)){status.textContent='প্রথমে Refresh করে Expense data লোড করুন।';return;}
+ const expenses=dashboardState.payments.slice().sort((a,b)=>(parseDate(b.date)?.getTime()||0)-(parseDate(a.date)?.getTime()||0));
+ if(!expenses.length){status.textContent='কোনো Expense Receipt পাওয়া যায়নি।';return;}
+ if(!confirm(expenses.length+'টি Expense Receipt PDF তৈরি করে ZIP ডাউনলোড করবেন?'))return;
+ button.disabled=true;const oldLabel=button.textContent,holder=document.createElement('div');
+ holder.style.cssText='position:fixed;left:0;top:0;width:720px;display:block;visibility:visible;opacity:1;background:#fff;color:#20243a;z-index:2147483647;pointer-events:none;transform:none;contain:layout style;';
+ document.body.appendChild(holder);
+ try{
+  status.textContent='PDF ও ZIP লাইব্রেরি প্রস্তুত করা হচ্ছে…';await loadReceiptZipLibraries();
+  const zip=new JSZip(),JsPDF=window.jspdf.jsPDF;
+  for(let i=0;i<expenses.length;i++){
+   const x=expenses[i],receiptNo=propertyReceiptNumber(i),safeRef=String(x.ref||receiptNo).replace(/[^a-z0-9_-]/gi,'_').slice(0,50);
+   await renderReceiptPdfIntoZip(holder,expenseReceiptMarkupForZip(x,i),JsPDF,String(i+1).padStart(3,'0')+'_'+safeRef+'.pdf',zip);
+   status.textContent='Expense Receipt PDF তৈরি হচ্ছে… '+(i+1)+' / '+expenses.length;
+  }
+  status.textContent='ZIP ফাইল তৈরি হচ্ছে…';
+  const archive=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+  const url=URL.createObjectURL(archive),a=document.createElement('a');a.href=url;a.download='CFA-Expense-Receipts.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.textContent='সফল! '+expenses.length+'টি Expense Receipt PDF ZIP ফাইলে তৈরি হয়েছে।';
+ }catch(error){console.error('CFA expense ZIP export failed',error);status.textContent='ZIP তৈরি করা যায়নি: '+(error&&error.message?error.message:'অজানা সমস্যা')+'. ইন্টারনেট সংযোগ ও Browser download permission পরীক্ষা করুন।';}
+ finally{holder.remove();button.disabled=false;button.textContent=oldLabel;}
+}
+
 async function postFinanceEntry(payload,messageId,buttonId,successText){
  const msg=$(messageId),button=$(buttonId);msg.textContent='Google Sheets API-তে পাঠানো হচ্ছে…';msg.classList.remove('error');button.disabled=true;
  try{
@@ -313,6 +432,8 @@ $('expenseForm').addEventListener('submit',async e=>{
  if($('expenseMessage').textContent.includes('যাচাই হয়েছে')){$('expenseAmount').value='';$('expenseRef').value='';$('expenseDescription').value='';}
 });
 $('expenseReportMonth').addEventListener('change',renderExpenseManager);
+$('downloadMemberZipBtn').addEventListener('click',downloadAllMemberReceiptsZip);
+$('downloadExpenseZipBtn').addEventListener('click',downloadAllExpenseReceiptsZip);
 $('expenseRows').addEventListener('click',e=>{const copy=e.target.closest('[data-copy-expense-receipt]');if(copy){copyReceiptNumber(propertyReceiptNumber(Number(copy.getAttribute('data-copy-expense-receipt'))));return;}const b=e.target.closest('[data-expense-receipt]');if(b)printExpenseReceipt(Number(b.getAttribute('data-expense-receipt')));});
 $('detailTransactionRows').addEventListener('click',e=>{const copy=e.target.closest('[data-copy-member-receipt]');if(copy){const i=Number(copy.getAttribute('data-copy-member-receipt')),t=currentStatementRows[i];if(t&&currentStatementMember)copyReceiptNumber(memberReceiptNumber(t,currentStatementMember,currentStatementRows));return;}const b=e.target.closest('[data-member-receipt]');if(b)printMemberReceipt(Number(b.getAttribute('data-member-receipt')));});
 $('printExpenseReport').addEventListener('click',()=>{
