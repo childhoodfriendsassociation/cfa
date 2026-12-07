@@ -45,7 +45,9 @@ body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,1
 .member-contact-link{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;color:var(--p);font-size:12px;font-weight:650;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
 .member-contact-link span{text-decoration:underline;text-underline-offset:2px}
 .member-contact-link:hover{color:var(--gold)}
-.member-email-link span{overflow-wrap:anywhere;word-break:break-word}\n#sec-directory .member-email-link{font-size:16px!important;line-height:1.35}\n#sec-directory .member-email-link strong{font-size:16px!important;font-weight:800}
+.member-email-link span{overflow-wrap:anywhere;word-break:break-word}
+#sec-directory .member-email-link{font-size:16px!important;line-height:1.35}
+#sec-directory .member-email-link strong{font-size:16px!important;font-weight:800}
 .dropdown-item{padding:8px 12px;display:flex;align-items:center;gap:8px;color:var(--p);text-decoration:none;font-size:13.5px;font-weight:700;cursor:pointer;border-bottom:1px solid var(--border)}
 .dropdown-item:hover{background:rgba(27,31,94,.1);color:var(--p)!important}
 .dropdown-avatar,.custom-select-avatar,.summary-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff;flex-shrink:0}
@@ -251,7 +253,9 @@ button,a,input,select,textarea{max-width:100%}
 @media(prefers-reduced-motion:reduce){#sec-directory .member-card{transition:none}#sec-directory .member-card:hover{transform:none}}
 </style>
 
-\n<style id="cfa-mail-link-size-fix">#sec-directory .member-email-link,#sec-directory .member-email-link strong{font-size:18px!important;line-height:1.4!important;font-weight:800!important}</style>\n</head>
+
+<style id="cfa-mail-link-size-fix">#sec-directory .member-email-link,#sec-directory .member-email-link strong{font-size:18px!important;line-height:1.4!important;font-weight:800!important}</style>
+</head>
 <body>
 <div id="loadingOverlay"><div id="loadingContent"><span id="loadingTxt">ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span><br><button id="retryBtn" onclick="fetchFromGoogleSheet()" style="display:none;margin-top:12px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">পুনরায় চেষ্টা করুন (Retry)</button></div></div>
 <div id="dataStatusNotice" role="status" aria-live="polite" style="display:none;position:fixed;z-index:9998;top:118px;left:12px;right:12px;padding:9px 12px;border-radius:8px;background:#fff4d6;color:#704b00;border:1px solid #e5c46a;font-size:13px"></div>
@@ -668,9 +672,24 @@ if(memberKeys.includes(target)){
 let mTotCents=0;(db.transactions[target]||[]).forEach(i=>{mTotCents+=toCents(i.amount);});
 const mTot=fromCents(mTotCents),tAmt=memberShares[target]*PER_SHARE_PRICE,diff=fromCents(toCents(tAmt)-mTotCents),pct=tAmt>0?(mTot/tAmt)*100:0;
 const st=diff>0?`${formatCurrencyFixed(diff)} (বকেয়া)`:(diff<0?`+${formatCurrencyFixed(Math.abs(diff))} (উদ্বৃত্ত)`:`0.00 (পরিশোধিত)`);
-mInfo=`👤 *জমা:* ${formatCurrencyFixed(mTot)} BDT\n📈 *অগ্রগতি:* ${pct.toFixed(1)}%\n📊 *অবস্থা:* ${st}\n`;
+mInfo=`👤 *জমা:* ${formatCurrencyFixed(mTot)} BDT
+📈 *অগ্রগতি:* ${pct.toFixed(1)}%
+📊 *অবস্থা:* ${st}
+`;
 }
-lastGeneratedMessage=`📢 *নতুন জমা এন্ট্রি*\n\n👤 *নাম:* ${tName}\n💰 *জমা:* ${formatCurrencyFixed(amt)} BDT\n${mInfo}📅 *তারিখ:* ${dateStr}\n🔢 *রেফ:* ${ref}\n🏦 *প্রেরক:* ${bF}\n🏦 *প্রাপক:* ${bT}\n📌 *মাস:* ${m} ${y}\n\n💼 *তহবিল:* ${bal} BDT\n\nhttps://childhoodfriendsassociation.github.io/cfa`;
+lastGeneratedMessage=`📢 *নতুন জমা এন্ট্রি*
+
+👤 *নাম:* ${tName}
+💰 *জমা:* ${formatCurrencyFixed(amt)} BDT
+${mInfo}📅 *তারিখ:* ${dateStr}
+🔢 *রেফ:* ${ref}
+🏦 *প্রেরক:* ${bF}
+🏦 *প্রাপক:* ${bT}
+📌 *মাস:* ${m} ${y}
+
+💼 *তহবিল:* ${bal} BDT
+
+https://childhoodfriendsassociation.github.io/cfa`;
 document.getElementById("whatsappShareBtn").href=`https://api.whatsapp.com/send?text=${encodeURIComponent(lastGeneratedMessage)}`;
 document.getElementById("whatsappShareBtn").style.display="inline-flex";
 document.getElementById("messengerShareBtn").style.display="inline-flex";
