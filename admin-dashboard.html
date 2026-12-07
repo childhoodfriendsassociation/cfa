@@ -303,7 +303,8 @@ function loadReceiptLibrary(src,test){
 }
 function memberReceiptMarkupForZip(t,m,rows){
  const receiptNo=memberReceiptNumber(t,m,rows),generatedAt=new Date().toLocaleString('en-GB');
-  return '<header style="display:flex;align-items:center;gap:10px;margin:0 0 18px;padding-bottom:12px;border-bottom:4px solid #d4a73a"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" style="width:36px;height:36px;flex:0 0 36px;object-fit:contain"><div><h1 style="color:#171b50;margin:0;font:800 21px Arial,sans-serif">বন্ধুত্বের স্মারক সমিতি</h1><div style="font:600 12px Arial,sans-serif">Childhood Friends Association · Member Contribution Receipt</div></div></header>'+
+ return '<div style="width:720px;background:#fff;color:#20243a;padding:18px 38px 34px;border:1px solid #d8d2c5;font:14px Arial,sans-serif;box-sizing:border-box">'+
+ '<header style="display:flex;align-items:center;gap:10px;border-bottom:4px solid #d4a73a;padding-bottom:18px"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" style="width:36px;height:36px;flex:0 0 36px;object-fit:contain"><div><h1 style="color:#171b50;margin:0;font-size:21px">বন্ধুত্বের স্মারক সমিতি</h1><div>Childhood Friends Association · Member Contribution Receipt</div></div></header>'+
  '<h2 style="margin:24px 0 14px">সদস্যের জমার রসিদ</h2>'+
  '<section style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e4e0d8;margin-top:22px">'+
  '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Receipt Number</small><br><strong style="font-size:14px">'+safeText(receiptNo)+'</strong></div>'+
@@ -318,7 +319,8 @@ function memberReceiptMarkupForZip(t,m,rows){
 }
 function expenseReceiptMarkupForZip(x,index){
  const receiptNo=propertyReceiptNumber(index),generatedAt=new Date().toLocaleString('en-GB');
-  return '<header style="display:flex;align-items:center;gap:10px;margin:0 0 18px;padding-bottom:12px;border-bottom:4px solid #d4a73a"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" style="width:36px;height:36px;flex:0 0 36px;object-fit:contain"><div><h1 style="color:#171b50;margin:0;font:800 21px Arial,sans-serif">বন্ধুত্বের স্মারক সমিতি</h1><div style="font:600 12px Arial,sans-serif">Childhood Friends Association · Property Expense Voucher</div></div></header>'+
+ return '<div style="width:720px;background:#fff;color:#20243a;padding:18px 38px 34px;border:1px solid #d8d2c5;font:14px Arial,sans-serif;box-sizing:border-box">'+
+ '<header style="display:flex;align-items:center;gap:10px;border-bottom:4px solid #d4a73a;padding-bottom:18px"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" style="width:36px;height:36px;flex:0 0 36px;object-fit:contain"><div><h1 style="color:#171b50;margin:0;font-size:21px">বন্ধুত্বের স্মারক সমিতি</h1><div>Childhood Friends Association · Property Expense Voucher</div></div></header>'+
  '<h2 style="margin:24px 0 14px">সম্পত্তি ক্রয় / পরিশোধের রসিদ</h2>'+
  '<section style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e4e0d8;margin-top:22px">'+
  '<div style="padding:12px;border-bottom:1px solid #e4e0d8"><small>Receipt Number</small><br><strong>'+safeText(receiptNo)+'</strong></div>'+
