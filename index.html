@@ -239,7 +239,6 @@ button,a,input,select,textarea{max-width:100%}
 <button class="nav-btn" id="membersMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleMembersDropdown()">👤 <span id="lblNavDirectory">প্রোফাইল ▾</span></button>
 <div class="dropdown-menu" id="membersDropdown" role="menu" style="right:auto;left:0">
 <button class="dropdown-item" type="button" role="menuitem" onclick="openMemberPage('sec-directory')">👥 <span id="lblDirectorySubmenu">সদস্যদের ডিরেক্টরি</span></button>
-<button class="dropdown-item" type="button" role="menuitem" onclick="openBloodBank()">🩸 <span id="lblBloodBankSubmenu">ব্লাড ব্যাংক / রক্তের গ্রুপ</span></button>
 </div>
 </li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="./member-dashboard.html" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>সদস্য ড্যাশবোর্ড</span></a></li>
@@ -519,7 +518,7 @@ let grid=document.getElementById("memberCardsGrid");if(!grid)return;
 let html="";
 memberKeys.forEach(k=>{
 let name=memberNames[currentLang][k],info=memberDirectory[k];
-html+=`<div class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar"><div class="member-info"><h4>${name}</h4><p>${info.role[currentLang]}</p><span class="blood-badge">🩸 Group: ${info.blood}</span><div class="member-contact-links"><a href="mailto:${info.email}" class="member-contact-link member-email-link" aria-label="Email ${name}">✉️ <span>${info.email}</span></a><a href="${info.fb}" class="member-contact-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile of ${name}">f <span>Facebook Profile</span></a></div></div></div>`;
+html+=`<div class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar"><div class="member-info"><h4>${name}</h4><p>${info.role[currentLang]}</p><span class="blood-badge">🩸 Group: ${info.blood}</span><div class="member-contact-links"><a href="mailto:${info.email}" class="action-icon-btn" aria-label="Email ${name}" title="Email ${name}">${gmailSvgIcon}</a><a href="${info.fb}" class="action-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile of ${name}" title="Facebook profile of ${name}">${fbSvgIcon}</a></div></div></div>`;
 });
 grid.innerHTML=html;
 }
