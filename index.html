@@ -228,6 +228,27 @@ button,a,input,select,textarea{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
+<style id="cfa-profile-directory-polish">
+#sec-directory .member-cards-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+#sec-directory .member-card{align-items:flex-start;gap:14px;min-width:0;padding:18px 16px 20px;background:linear-gradient(145deg,var(--card),rgba(212,167,58,.07));border:1px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px rgba(27,31,94,.10);transition:transform .18s ease,box-shadow .18s ease}
+#sec-directory .member-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(27,31,94,.16)}
+#sec-directory .member-avatar{width:68px;height:68px;flex:0 0 68px;border:3px solid var(--gold);box-shadow:0 0 0 3px rgba(212,167,58,.15)}
+#sec-directory .member-info{flex:1;min-width:0;overflow-wrap:anywhere}
+#sec-directory .member-info h4{margin:2px 0 2px;font-size:17px;font-weight:800;color:var(--p);line-height:1.4}
+#sec-directory .member-role{margin:0 0 7px;color:var(--muted);font-size:12px}
+#sec-directory .blood-badge{display:inline-flex;margin:0 0 8px;padding:4px 10px;font-size:11px}
+#sec-directory .member-contact-links{display:grid;gap:7px;width:100%;margin-top:3px}
+#sec-directory .member-contact-link{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.58);color:var(--p);text-decoration:none;line-height:1.3}
+#sec-directory .member-contact-link:hover{border-color:var(--gold);background:rgba(212,167,58,.12)}
+#sec-directory .member-contact-link .contact-icon{display:flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:rgba(27,31,94,.08)}
+#sec-directory .member-contact-link .contact-icon svg{width:17px;height:17px;max-width:17px}
+#sec-directory .member-contact-link>span:last-child{display:grid;min-width:0;gap:2px}
+#sec-directory .member-contact-link strong{font-size:11px;color:var(--muted)}
+#sec-directory .member-contact-link small{font-size:12px;font-weight:650;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:600px){#sec-directory .member-cards-grid{grid-template-columns:1fr;gap:11px}#sec-directory .member-card{padding:14px 12px 16px;gap:10px}#sec-directory .member-avatar{width:58px;height:58px;flex-basis:58px}#sec-directory .member-info h4{font-size:16px}#sec-directory .member-contact-link{padding:8px}}
+@media(prefers-reduced-motion:reduce){#sec-directory .member-card{transition:none}#sec-directory .member-card:hover{transform:none}}
+</style>
+
 </head>
 <body>
 <div id="loadingOverlay"><div id="loadingContent"><span id="loadingTxt">ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span><br><button id="retryBtn" onclick="fetchFromGoogleSheet()" style="display:none;margin-top:12px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">পুনরায় চেষ্টা করুন (Retry)</button></div></div>
@@ -236,10 +257,7 @@ button,a,input,select,textarea{max-width:100%}
 <nav class="navbar"><ul class="nav-menu">
 <li class="nav-item"><button class="nav-btn" onclick="showHomepage()">🏠 <span id="lblNavHome">হোম</span></button></li>
 <li class="nav-item" style="position:relative">
-<button class="nav-btn" id="membersMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleMembersDropdown()">👤 <span id="lblNavDirectory">প্রোফাইল ▾</span></button>
-<div class="dropdown-menu" id="membersDropdown" role="menu" style="right:auto;left:0">
-<button class="dropdown-item" type="button" role="menuitem" onclick="openMemberPage('sec-directory')">👥 <span id="lblDirectorySubmenu">সদস্যদের ডিরেক্টরি</span></button>
-</div>
+<button class="nav-btn" id="membersMenuToggle" type="button" onclick="openMemberPage('sec-directory')" aria-label="Open member directory">👤 <span id="lblNavDirectory">প্রোফাইল</span></button>
 </li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="./member-dashboard.html" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>সদস্য ড্যাশবোর্ড</span></a></li>
 <li class="nav-item"><a class="nav-btn portal-nav-link" href="#cfa-admin-dashboard" id="openCfaAdmin" aria-label="Admin Portal">🔐 <span>Admin</span></a></li>
@@ -397,8 +415,8 @@ bn:{awal:"আবদুল আউয়াল",arif:"আরিফ হোসেন
 en:{awal:"Abdul Awal",arif:"Arif Hossain",babor:"Babor Patwary",babul:"Babul Hossain",jasim:"Jasim Uddin",main:"Main Uddin",saiem:"Md. Saiem",selim:"Selim Patwary",sanawer:"Sanawer Quder"}
 };
 const langText={
-bn:{loading:"ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",hdrBismillah:"পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি",welcomeSalam:"আপনার ওপর আল্লাহর শান্তি, রহমত ও বরকত বর্ষিত হোক",hdrTitle:"বন্ধুত্বের স্মারক সমিতি",hdrEst:"স্থাপিত: ২০২৬",welcomeHeading:"আপনাকে স্বাগতম",userLocFail:"বাংলাদেশ (BD)",weatherFail:"তথ্য নেই",lblLocTitle:"📍 লোকেশন",lblTimeTitle:"⏰ সময়",lblDateTitle:"📅 তারিখ",lblWeatherTitle:"🌤️ আবহাওয়া",marqueePrefix:"সমিতির তহবিলে বর্তমানে জমা আছে:",marqueeSuffix:"টাকা মাত্র",lblNavHome:"হোম",lblNavMembers:"সদস্যবৃন্দ",lblNavDirectory:"🩸প্রোফাইল",lblNavProperty:"সম্পত্তির পরিশোধিত মূল্য",lblAdminModalTitle:"এডমিন লগইন",lblAdminPass:"এডমিন পাসওয়ার্ড দিন",adminPassHolder:"পাসওয়ার্ড লিখুন",btnModalCancel:"বাতিল",btnModalLogin:"লগইন",errorMsg:"অনুগ্রহ করে সঠিক পাসওয়ার্ড দিয়ে এডমিন লগইন করুন!",currentMonthTitle:"📊 চলতি মাসের জমার বিবরণ",thCurrName:"সদস্যের নাম",thCurrAmount:"চলতি মাসে জমা",summaryTitle:"📊 এক নজরে সদস্যদের সংক্ষিপ্ত হিসাব (Live)",thName:"সদস্যের নাম",thShare:"শেয়ার",thTotal:"মোট জমা",thStatus:"অবস্থা / বকেয়া",thTarget:"নির্ধারিত মূল্য",dueLabel:"(বকেয়া)",surplusLabel:"(উদ্বৃত্ত)",paidLabel:"(পরিশোধিত)",grandTotal:"সর্বমোট",adminHeaderMember:"এডমিন ডাটা এন্ট্রি প্যানেল (সদস্যের জমা)",adminHeaderProperty:"এডমিন ডাটা এন্ট্রি প্যানেল (সম্পত্তির পরিশোধিত মূল্য)",grpMembers:"সদস্যের পেজসমূহ",grpOthers:"অন্যান্য পেজসমূহ",optPayment:"সম্পত্তির পরিশোধিত মূল্য",btnSaveData:"ডাটা সেভ করুন",noData:"- কোন তথ্য পাওয়া যায়নি -",dirTitle:"সদস্যবৃন্দের ডায়রেক্টরি ও ব্লাড ব্যাংক",dirSub:"জরুরি প্রয়োজনে সদস্যদের সাথে সরাসরি যোগাযোগ ও রক্তের গ্রুপিং বিবরণী:",tblDate:"তারিখ ও সময়",tblRef:"রেফারেন্স নং",tblSender:"প্রেরক ব্যাংক",tblReceiver:"প্রাপক ব্যাংক",tblMonth:"মাস/বছর",tblAmount:"পরিমাণ",tblDetailsTxt:"লেনদেনের বিবরণ",lblTotalDep:"মোট জমা:",lblLandPrice:"খরিদকৃত জমির মূল্য:",lblPaidAmount:"প্রদেয় টাকার পরিমাণ:",lblDueAmount:"প্রদানের বাকি মূল্য:",pmtTitle:"সম্পত্তির পরিশোধিত মূল্যের বিবরণ",thReason:"কারণ / বিবরণ",lblTotalPaid:"সর্বমোট পরিশোধ:",lblShareholder:"শেয়ারহোল্ডারের নাম:",lblAllocatedShares:"বরাদ্দকৃত শেয়ার:",lblTargetAmount:"নির্ধারিত মূল্য:",lblTotalDeposited:"সর্বমোট জমা:",lblRemainingDue:"অবশিষ্ট বকেয়া / অবস্থা:",lblStatementDate:"স্টেটমেন্ট তারিখ:",lblCompTitle:"💥অভিযোগ বা পরামর্শ দিন💥",lblCompSub:"যেকোনো অভিযোগ বা পরামর্শের জন্য অনুগ্রহ করে লিখুন 📝",btnAdminMessenger:"🏡 এডমিন",btnMyMessenger:"👥 সম্মানিত সদস্যবৃন্দ",ftrCopyright:"© ২০২৬ বন্ধুত্বের স্মারক সমিতি। সর্বস্বত্ব সংরক্ষিত।",printNotice:"🔒 এটি একটি সিস্টেম-জেনারেটেড স্বয়ংক্রিয় নথি। কোনো স্বাক্ষরের প্রয়োজন নেই."},
-en:{loading:"Processing data, please wait...",hdrBismillah:"In the name of Allah, the Most Gracious, the Most Merciful",welcomeSalam:"Peace, mercy, and blessings of Allah be upon you",hdrTitle:"Childhood Friends Association",hdrEst:"Established: 2026",welcomeHeading:"Welcome",userLocFail:"Bangladesh (BD)",weatherFail:"No Weather",lblLocTitle:"📍 LOCATION",lblTimeTitle:"⏰ LIVE TIME",lblDateTitle:"📅 DATE",lblWeatherTitle:"🌤️ WEATHER",marqueePrefix:"Current Balance in Association Fund:",marqueeSuffix:"BDT only",lblNavHome:"Home",lblNavMembers:"Members",lblNavDirectory:"🩸Profile",lblNavProperty:"Paid Property Value",lblAdminModalTitle:"Admin Login",lblAdminPass:"Enter Admin Password",adminPassHolder:"Enter password",btnModalCancel:"Cancel",btnModalLogin:"Login",errorMsg:"Please enter the correct password for Admin login!",currentMonthTitle:"📊 Current Month Deposit Statement",thCurrName:"Member Name",thCurrAmount:"Current Month Deposit",summaryTitle:"📊 Summary of Members' Accounts at a Glance (Live)",thName:"Member Name",thShare:"Share(s)",thTotal:"Total Deposited",thStatus:"Status / Due",thTarget:"Target Value",dueLabel:"(Due)",surplusLabel:"(Surplus)",paidLabel:"(Paid)",grandTotal:"Grand Total",adminHeaderMember:"Data Administrator (Member Deposit)",adminHeaderProperty:"Data Administrator (Paid Property Value)",grpMembers:"Member Pages",grpOthers:"Other Pages",optPayment:"Paid Property Value",btnSaveData:"Save Data",noData:"- No data found -",dirTitle:"Member Directory & Blood Bank",dirSub:"Direct contact info and blood group records for emergency needs:",tblDate:"Date & Time",tblRef:"Ref. No",tblSender:"Sender Bank",tblReceiver:"Receiver Bank",tblMonth:"Month/Year",tblAmount:"Amount",tblDetailsTxt:"Transaction Details",lblTotalDep:"Total Deposited:",lblLandPrice:"Purchased Land Value:",lblPaidAmount:"Total Paid Amount:",lblDueAmount:"Remaining Due Amount:",pmtTitle:"Payment Statement - Transaction Details",thReason:"Reason / Title",lblTotalPaid:"Total Paid:",lblShareholder:"Shareholder Name:",lblAllocatedShares:"Allocated Shares:",lblTargetAmount:"Target Amount:",lblTotalDeposited:"Total Deposited:",lblRemainingDue:"Remaining Due / Status:",lblStatementDate:"Statement Date:",lblCompTitle:"💥Complaints or Feedback💥",lblCompSub:"Please write 📝 for any complaints or suggestions:",btnAdminMessenger:"🏡 Admin",btnMyMessenger:"👥 Honorable Members",ftrCopyright:"© 2026 Childhood Friends Association. All Rights Reserved.",printNotice:"🔒 This is a system-generated automatic document. No signature is required."}
+bn:{loading:"ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",hdrBismillah:"পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি",welcomeSalam:"আপনার ওপর আল্লাহর শান্তি, রহমত ও বরকত বর্ষিত হোক",hdrTitle:"বন্ধুত্বের স্মারক সমিতি",hdrEst:"স্থাপিত: ২০২৬",welcomeHeading:"আপনাকে স্বাগতম",userLocFail:"বাংলাদেশ (BD)",weatherFail:"তথ্য নেই",lblLocTitle:"📍 লোকেশন",lblTimeTitle:"⏰ সময়",lblDateTitle:"📅 তারিখ",lblWeatherTitle:"🌤️ আবহাওয়া",marqueePrefix:"সমিতির তহবিলে বর্তমানে জমা আছে:",marqueeSuffix:"টাকা মাত্র",lblNavHome:"হোম",lblNavMembers:"সদস্যবৃন্দ",lblNavDirectory:"প্রোফাইল",lblNavProperty:"সম্পত্তির পরিশোধিত মূল্য",lblAdminModalTitle:"এডমিন লগইন",lblAdminPass:"এডমিন পাসওয়ার্ড দিন",adminPassHolder:"পাসওয়ার্ড লিখুন",btnModalCancel:"বাতিল",btnModalLogin:"লগইন",errorMsg:"অনুগ্রহ করে সঠিক পাসওয়ার্ড দিয়ে এডমিন লগইন করুন!",currentMonthTitle:"📊 চলতি মাসের জমার বিবরণ",thCurrName:"সদস্যের নাম",thCurrAmount:"চলতি মাসে জমা",summaryTitle:"📊 এক নজরে সদস্যদের সংক্ষিপ্ত হিসাব (Live)",thName:"সদস্যের নাম",thShare:"শেয়ার",thTotal:"মোট জমা",thStatus:"অবস্থা / বকেয়া",thTarget:"নির্ধারিত মূল্য",dueLabel:"(বকেয়া)",surplusLabel:"(উদ্বৃত্ত)",paidLabel:"(পরিশোধিত)",grandTotal:"সর্বমোট",adminHeaderMember:"এডমিন ডাটা এন্ট্রি প্যানেল (সদস্যের জমা)",adminHeaderProperty:"এডমিন ডাটা এন্ট্রি প্যানেল (সম্পত্তির পরিশোধিত মূল্য)",grpMembers:"সদস্যের পেজসমূহ",grpOthers:"অন্যান্য পেজসমূহ",optPayment:"সম্পত্তির পরিশোধিত মূল্য",btnSaveData:"ডাটা সেভ করুন",noData:"- কোন তথ্য পাওয়া যায়নি -",dirTitle:"সদস্যবৃন্দের ডায়রেক্টরি ও ব্লাড ব্যাংক",dirSub:"জরুরি প্রয়োজনে সদস্যদের সাথে সরাসরি যোগাযোগ ও রক্তের গ্রুপিং বিবরণী:",tblDate:"তারিখ ও সময়",tblRef:"রেফারেন্স নং",tblSender:"প্রেরক ব্যাংক",tblReceiver:"প্রাপক ব্যাংক",tblMonth:"মাস/বছর",tblAmount:"পরিমাণ",tblDetailsTxt:"লেনদেনের বিবরণ",lblTotalDep:"মোট জমা:",lblLandPrice:"খরিদকৃত জমির মূল্য:",lblPaidAmount:"প্রদেয় টাকার পরিমাণ:",lblDueAmount:"প্রদানের বাকি মূল্য:",pmtTitle:"সম্পত্তির পরিশোধিত মূল্যের বিবরণ",thReason:"কারণ / বিবরণ",lblTotalPaid:"সর্বমোট পরিশোধ:",lblShareholder:"শেয়ারহোল্ডারের নাম:",lblAllocatedShares:"বরাদ্দকৃত শেয়ার:",lblTargetAmount:"নির্ধারিত মূল্য:",lblTotalDeposited:"সর্বমোট জমা:",lblRemainingDue:"অবশিষ্ট বকেয়া / অবস্থা:",lblStatementDate:"স্টেটমেন্ট তারিখ:",lblCompTitle:"💥অভিযোগ বা পরামর্শ দিন💥",lblCompSub:"যেকোনো অভিযোগ বা পরামর্শের জন্য অনুগ্রহ করে লিখুন 📝",btnAdminMessenger:"🏡 এডমিন",btnMyMessenger:"👥 সম্মানিত সদস্যবৃন্দ",ftrCopyright:"© ২০২৬ বন্ধুত্বের স্মারক সমিতি। সর্বস্বত্ব সংরক্ষিত।",printNotice:"🔒 এটি একটি সিস্টেম-জেনারেটেড স্বয়ংক্রিয় নথি। কোনো স্বাক্ষরের প্রয়োজন নেই."},
+en:{loading:"Processing data, please wait...",hdrBismillah:"In the name of Allah, the Most Gracious, the Most Merciful",welcomeSalam:"Peace, mercy, and blessings of Allah be upon you",hdrTitle:"Childhood Friends Association",hdrEst:"Established: 2026",welcomeHeading:"Welcome",userLocFail:"Bangladesh (BD)",weatherFail:"No Weather",lblLocTitle:"📍 LOCATION",lblTimeTitle:"⏰ LIVE TIME",lblDateTitle:"📅 DATE",lblWeatherTitle:"🌤️ WEATHER",marqueePrefix:"Current Balance in Association Fund:",marqueeSuffix:"BDT only",lblNavHome:"Home",lblNavMembers:"Members",lblNavDirectory:"Profile",lblNavProperty:"Paid Property Value",lblAdminModalTitle:"Admin Login",lblAdminPass:"Enter Admin Password",adminPassHolder:"Enter password",btnModalCancel:"Cancel",btnModalLogin:"Login",errorMsg:"Please enter the correct password for Admin login!",currentMonthTitle:"📊 Current Month Deposit Statement",thCurrName:"Member Name",thCurrAmount:"Current Month Deposit",summaryTitle:"📊 Summary of Members' Accounts at a Glance (Live)",thName:"Member Name",thShare:"Share(s)",thTotal:"Total Deposited",thStatus:"Status / Due",thTarget:"Target Value",dueLabel:"(Due)",surplusLabel:"(Surplus)",paidLabel:"(Paid)",grandTotal:"Grand Total",adminHeaderMember:"Data Administrator (Member Deposit)",adminHeaderProperty:"Data Administrator (Paid Property Value)",grpMembers:"Member Pages",grpOthers:"Other Pages",optPayment:"Paid Property Value",btnSaveData:"Save Data",noData:"- No data found -",dirTitle:"Member Directory & Blood Bank",dirSub:"Direct contact info and blood group records for emergency needs:",tblDate:"Date & Time",tblRef:"Ref. No",tblSender:"Sender Bank",tblReceiver:"Receiver Bank",tblMonth:"Month/Year",tblAmount:"Amount",tblDetailsTxt:"Transaction Details",lblTotalDep:"Total Deposited:",lblLandPrice:"Purchased Land Value:",lblPaidAmount:"Total Paid Amount:",lblDueAmount:"Remaining Due Amount:",pmtTitle:"Payment Statement - Transaction Details",thReason:"Reason / Title",lblTotalPaid:"Total Paid:",lblShareholder:"Shareholder Name:",lblAllocatedShares:"Allocated Shares:",lblTargetAmount:"Target Amount:",lblTotalDeposited:"Total Deposited:",lblRemainingDue:"Remaining Due / Status:",lblStatementDate:"Statement Date:",lblCompTitle:"💥Complaints or Feedback💥",lblCompSub:"Please write 📝 for any complaints or suggestions:",btnAdminMessenger:"🏡 Admin",btnMyMessenger:"👥 Honorable Members",ftrCopyright:"© 2026 Childhood Friends Association. All Rights Reserved.",printNotice:"🔒 This is a system-generated automatic document. No signature is required."}
 };
 let db={transactions:{awal:[],arif:[],babor:[],babul:[],jasim:[],main:[],saiem:[],selim:[],sanawer:[]},payments:[]};
 const gmailSvgIcon=`<svg width="32" height="32" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/><path fill="#34A853" d="M2 6v12c0 1.1.9 2 2 2h2V8.5L2 6z"/><path fill="#EA4335" d="M20 4H4c-.7 0-1.3.4-1.7 1L12 12.5 21.7 5c-.4-.6-1-.9-1.7-.9z"/><path fill="#FBBC04" d="M22 6l-4 2.5V20h2c1.1 0 2-.9 2-2V6z"/><path fill="#C5221F" d="M12 12.5L2 6v2.5l10 6.5 10-6.5V6l-10 6.5z"/></svg>`;
@@ -518,7 +536,7 @@ let grid=document.getElementById("memberCardsGrid");if(!grid)return;
 let html="";
 memberKeys.forEach(k=>{
 let name=memberNames[currentLang][k],info=memberDirectory[k];
-html+=`<div class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar"><div class="member-info"><h4>${name}</h4><p>${info.role[currentLang]}</p><span class="blood-badge">🩸 Group: ${info.blood}</span><div class="member-contact-links"><a href="mailto:${info.email}" class="action-icon-btn" aria-label="Email ${name}" title="Email ${name}">${gmailSvgIcon}</a><a href="${info.fb}" class="action-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile of ${name}" title="Facebook profile of ${name}">${fbSvgIcon}</a></div></div></div>`;
+html+=`<article class="member-card"><img src="${info.photo}" alt="${name}" class="member-avatar" loading="lazy"><div class="member-info"><h4>${name}</h4><p class="member-role">${info.role[currentLang]}</p><span class="blood-badge">🩸 ${currentLang==="bn"?"রক্তের গ্রুপ":"Blood Group"}: ${info.blood}</span><div class="member-contact-links"><a href="mailto:${info.email}" class="member-contact-link member-email-link" aria-label="Email ${name}"><span class="contact-icon">${gmailSvgIcon}</span><span><strong>Email</strong><small>${info.email}</small></span></a><a href="${info.fb}" class="member-contact-link member-facebook-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile of ${name}"><span class="contact-icon">${fbSvgIcon}</span><span><strong>Facebook</strong><small>${currentLang==="bn"?"প্রোফাইল দেখুন":"View Profile"}</small></span></a></div></div></article>`;
 });
 grid.innerHTML=html;
 }
@@ -538,29 +556,11 @@ else document.getElementById("errorMsg").style.display="block";
 function logoutAdmin(){
 isAdminMode=false;globalAdminToken="";document.getElementById("discreteAdminBtn").style.display="inline-flex";document.getElementById("universalAdminPanel").style.display="none";document.getElementById("whatsappShareBtn").style.display="none";document.getElementById("messengerShareBtn").style.display="none";
 }
-function toggleMembersDropdown(){
-const menu=document.getElementById("membersDropdown");
-const trigger=document.getElementById("membersMenuToggle");
-if(!menu||!trigger)return;
-renderMemberDirectory();
-const willOpen=!menu.classList.contains("show");
-menu.classList.toggle("show",willOpen);
-trigger.setAttribute("aria-expanded",String(willOpen));
-}
-function closeMembersDropdown(){
-const menu=document.getElementById("membersDropdown");
-const trigger=document.getElementById("membersMenuToggle");
-if(menu)menu.classList.remove("show");
-if(trigger)trigger.setAttribute("aria-expanded","false");
-}
-document.addEventListener("click",e=>{
-const item=e.target.closest(".nav-item");
-if(!item||!item.contains(document.getElementById("membersMenuToggle")))closeMembersDropdown();
-});
+
 function showHomepage(){
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 document.getElementById("sec-welcome").classList.add("active");document.getElementById("pageDynamicTitle").textContent="CFA Homepage";
-closeMembersDropdown();
+
 }
 function openBloodBank(){
 openMemberPage("sec-directory");
@@ -574,7 +574,7 @@ let target=document.getElementById(id);
 if(target){
 target.classList.add("active");
 if(id==="sec-directory")renderMemberDirectory();
-activePageId=id;window.scrollTo({top:0,behavior:'smooth'});closeMembersDropdown();
+activePageId=id;window.scrollTo({top:0,behavior:'smooth'});
 if(id==="sec-payment")document.getElementById("pageDynamicTitle").textContent="Payment CFA";
 else if(memberKeys.some(k=>id===`sec-${k}`))document.getElementById("pageDynamicTitle").textContent=`${memberNames['bn'][id.replace("sec-","")]} Statement`;
 else if(id==="sec-directory"){document.getElementById("pageDynamicTitle").textContent="CFA Directory & Blood Bank";const dirTitle=document.getElementById("dirTitle");if(dirTitle)dirTitle.textContent=langText[currentLang].dirTitle;}
