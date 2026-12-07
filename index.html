@@ -141,10 +141,10 @@ footer{position:relative;background:linear-gradient(180deg,#171b4d,#0f1238);colo
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px}
 footer p{font-family:var(--serif)}
 footer::after{content:"";display:block;height:20px;width:min(220px,70%);margin:12px auto 0;background:var(--orn) center/contain no-repeat}
-.print-only-footer{display:none;text-align:center;margin-top:30px;padding-top:10px;border-top:1px dashed var(--p);font-size:12px;font-weight:700}
+.print-only-footer{display:none;text-align:center;margin-top:30px;padding-top:10px;border-top:1px dashed var(--p);font-size:12px;font-weight:700}.cfa-print-header{display:none;align-items:center;justify-content:center;gap:12px;text-align:left;color:#171b50}.cfa-print-header img{width:54px;height:54px;object-fit:contain;border:2px solid #d4a73a;border-radius:50%;padding:2px;background:#fff}.cfa-print-header strong{display:block;font:800 17px 'Noto Serif Bengali',serif}.cfa-print-header span{display:block;font:600 11px Inter,sans-serif}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,167,58,.35)}
 @media(max-width:600px){.nav-menu{max-width:100%;overflow-x:auto;justify-content:flex-start;padding:0 6px;scrollbar-width:thin}.portal-nav-link{flex-shrink:0}body{padding-top:112px}header h2{font-size:24px}header h1{font-size:13px}.association-logo{width:86px;height:86px}.glass-marquee-track{font-size:13px}.nav-btn{font-size:11.5px;padding:4px 5px}th,td{padding:5px 6px;font-size:12px}}
-@media print{body{padding:0!important;-webkit-print-color-adjust:exact!important}.navbar,.top-widgets-bar,.modal-overlay,.admin-entry-panel,.complaint-box,footer,#loadingOverlay{display:none!important}.container{box-shadow:none!important;max-width:100%!important}.section-block{display:none!important}.section-block.active{display:block!important}.print-only-footer{display:block!important}}
+@media print{@page{margin:30mm 12mm 14mm}body{padding:0!important;-webkit-print-color-adjust:exact!important}.cfa-print-header{display:flex!important;position:fixed;top:-25mm;left:0;right:0;height:20mm;justify-content:center;z-index:9999}.container>header{display:none!important}.navbar,.top-widgets-bar,.modal-overlay,.admin-entry-panel,.complaint-box,footer,#loadingOverlay{display:none!important}.container{box-shadow:none!important;max-width:100%!important}.section-block{display:none!important}.section-block.active{display:block!important}.print-only-footer{display:block!important}}
 /* CFA directory contact visibility and mobile layout fix */
 #sec-directory .member-cards-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
 #sec-directory .member-card{min-width:0;align-items:flex-start;}
@@ -281,6 +281,7 @@ button,a,input,select,textarea{max-width:100%}
 </div></div>
 
 <div class="container">
+<div class="cfa-print-header"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo"><div><strong>বন্ধুত্বের স্মারক সমিতি</strong><span>স্থাপিত ২০২৬ · Established 2026</span></div></div>
 <header>
 <h1 id="hdrBismillah">পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি</h1>
 <div class="header-title-container"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" class="association-logo"><h2 id="hdrTitle">বন্ধুত্বের স্মারক সমিতি</h2></div>
