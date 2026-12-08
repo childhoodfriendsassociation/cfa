@@ -1,0 +1,45 @@
+name: CFA Public Report Data Sync
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/sync_cfa_report.py"
+      - ".github/workflows/cfa-data-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cfa-public-report-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch and summarize public CFA data
+        run: python scripts/sync_cfa_report.py
+
+      - name: Commit aggregate report data only when changed
+        run: |
+          if git diff --quiet -- cfa-report-data.json; then
+            echo "No aggregate data changes; no commit needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cfa-report-data.json
+          git commit -m "Update CFA public report aggregates"
+          git push
