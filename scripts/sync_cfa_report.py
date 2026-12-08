@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""Fetch CFA's public read-only API and publish privacy-minimized aggregates.
-
-No member-level reference numbers, bank names, or individual transaction rows
-are written to the repository. Only per-member totals grouped by month and
-lifetime totals are retained for monthly reporting.
-"""
+"""Read-only CFA public API sync; publish privacy-minimized monthly aggregates."""
 from __future__ import annotations
 
 import json
-import math
-import os
 import sys
+import time
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 API_URL = (
     "https://script.google.com/macros/s/"
@@ -25,6 +20,8 @@ OUTPUT = Path("cfa-report-data.json")
 LAND_PRICE = Decimal("9100000.00")
 TOTAL_SHARES = 12
 PER_SHARE_PRICE = LAND_PRICE / TOTAL_SHARES
+FRESHNESS_MAX_AGE_MINUTES = 60
+DUBAI = ZoneInfo("Asia/Dubai")
 MEMBERS = {
     "awal": ("আবদুল আউয়াল", 1),
     "arif": ("আরিফ হোসেন", 1),
@@ -64,28 +61,40 @@ def amount_to_cents(value: object) -> int:
         raise ValueError(f"Invalid transaction amount: {value!r}") from exc
     if not amount.is_finite():
         raise ValueError(f"Invalid transaction amount: {value!r}")
-    rounded = amount.quantize(CENT, rounding=ROUND_HALF_UP)
-    return int(rounded * 100)
+    return int(amount.quantize(CENT, rounding=ROUND_HALF_UP) * 100)
 
 
 def money(cents: int) -> str:
     return f"{Decimal(cents) / 100:.2f}"
 
 
-def main() -> None:
+def fetch_payload() -> list:
     request = urllib.request.Request(
         API_URL,
-        headers={"User-Agent": "CFA-Public-Report-Sync/1.0", "Accept": "application/json"},
+        headers={"User-Agent": "CFA-Public-Report-Sync/2.0", "Accept": "application/json"},
     )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        if response.status != 200:
-            raise RuntimeError(f"CFA public API returned HTTP {response.status}")
-        payload = json.loads(response.read().decode("utf-8"))
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"CFA public API returned HTTP {response.status}")
+                raw = response.read()
+            payload = json.loads(raw.decode("utf-8"))
+            if not isinstance(payload, list):
+                raise RuntimeError("CFA API response is not a JSON array")
+            if not payload:
+                raise RuntimeError("CFA API returned an empty dataset; previous report retained")
+            return payload
+        except Exception as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"CFA public API fetch failed after 3 attempts: {last_error}")
 
-    if not isinstance(payload, list):
-        raise RuntimeError("CFA API response is not a JSON array")
-    if not payload:
-        raise RuntimeError("CFA API returned an empty dataset; keeping the previous report")
+
+def main() -> None:
+    payload = fetch_payload()
 
     lifetime = {key: 0 for key in MEMBERS}
     month_member = defaultdict(int)
@@ -120,7 +129,7 @@ def main() -> None:
             month_all_count[month] += 1
 
     if accepted == 0:
-        raise RuntimeError("No recognized CFA transactions found; keeping the previous report")
+        raise RuntimeError("No recognized CFA transactions found; previous report retained")
 
     member_output = {}
     total_lifetime = 0
@@ -129,7 +138,9 @@ def main() -> None:
 
     for key, (name, shares) in MEMBERS.items():
         deposited = lifetime[key]
-        target_cents = int((PER_SHARE_PRICE * shares * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        target_cents = int(
+            (PER_SHARE_PRICE * shares * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        )
         total_target_cents += target_cents
         due = target_cents - deposited
         total_lifetime += deposited
@@ -158,12 +169,18 @@ def main() -> None:
         }
 
     total_due = total_target_cents - total_lifetime
+    synced_utc = datetime.now(timezone.utc)
+    synced_dubai = synced_utc.astimezone(DUBAI)
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "currency": "BDT",
         "source": "CFA public homepage read-only API",
-        "member_count": len(MEMBERS),
+        "last_sync_utc": synced_utc.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "last_sync_dubai": synced_dubai.isoformat(timespec="seconds"),
+        "freshness_max_age_minutes": FRESHNESS_MAX_AGE_MINUTES,
+        "source_record_count": len(payload),
         "transaction_rows_processed": accepted,
+        "member_count": len(MEMBERS),
         "shares_total": TOTAL_SHARES,
         "land_price_bdt": money(int(LAND_PRICE * 100)),
         "member_target_total_bdt": money(total_target_cents),
@@ -173,13 +190,20 @@ def main() -> None:
         "fund_balance_bdt": money(total_lifetime - property_lifetime),
         "members": member_output,
         "monthly_totals": monthly_output,
-        "sync_note": "Only aggregate totals are stored; individual references and bank details are excluded.",
+        "sync_note": (
+            "Read-only public data only. Aggregates only; individual references, "
+            "bank details, credentials and admin data are excluded. "
+            "A report older than freshness_max_age_minutes must be marked STALE."
+        ),
     }
 
-    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary = OUTPUT.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUTPUT)
     print(
-        f"Validated {accepted} public transaction rows. "
-        f"Prepared aggregate data for {len(monthly_output)} month(s)."
+        f"SUCCESS: validated {accepted} public transaction rows from "
+        f"{len(payload)} source rows. Last sync UTC: {report['last_sync_utc']}; "
+        f"Dubai: {report['last_sync_dubai']}."
     )
 
 
@@ -187,5 +211,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print(f"CFA public data sync failed: {exc}", file=sys.stderr)
+        print(f"CFA public data sync FAILED: {exc}", file=sys.stderr)
         raise
