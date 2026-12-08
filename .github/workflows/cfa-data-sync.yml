@@ -1,20 +1,22 @@
 name: CFA Public Report Data Sync
 
 on:
+  # Hourly sync balances freshness with a clean, maintainable Git history.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     paths:
       - "scripts/sync_cfa_report.py"
       - ".github/workflows/cfa-data-sync.yml"
 
+# The workflow only writes the generated aggregate report file.
 permissions:
   contents: write
 
 concurrency:
   group: cfa-public-report-sync
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -29,8 +31,22 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Fetch and summarize public CFA data
+      - name: Fetch and validate public CFA data
         run: python scripts/sync_cfa_report.py
+
+      - name: Verify report metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("cfa-report-data.json").read_text(encoding="utf-8"))
+          required = ["last_sync_utc", "last_sync_dubai", "freshness_max_age_minutes"]
+          missing = [key for key in required if not data.get(key)]
+          if missing:
+              raise SystemExit(f"Missing sync metadata: {missing}")
+          print("Sync timestamp:", data["last_sync_dubai"])
+          print("Freshness threshold:", data["freshness_max_age_minutes"], "minutes")
+          PY
 
       - name: Commit aggregate report data only when changed
         run: |
@@ -41,5 +57,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update CFA public report aggregates"
+          git commit -m "Update CFA public report aggregates and sync status"
           git push
