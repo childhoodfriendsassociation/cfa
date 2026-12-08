@@ -124,12 +124,13 @@ def main() -> None:
 
     member_output = {}
     total_lifetime = 0
-    total_target_cents = int(LAND_PRICE * 100)
+    total_target_cents = 0
     total_months = set(month_all) | set(property_month)
 
     for key, (name, shares) in MEMBERS.items():
         deposited = lifetime[key]
         target_cents = int((PER_SHARE_PRICE * shares * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        total_target_cents += target_cents
         due = target_cents - deposited
         total_lifetime += deposited
         monthly = {}
