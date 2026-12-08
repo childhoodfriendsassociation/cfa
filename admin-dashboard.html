@@ -113,6 +113,7 @@ table{min-width:max-content}
   <div><h2 style="margin:12px 0">Member Contribution · আয় এন্ট্রি</h2>
    <form id="incomeForm" class="expense-form">
     <label>সদস্য নির্বাচন / Member<select id="incomeMember" required></select></label><label>তারিখ / Date<input id="incomeDate" type="date" required></label>
+    <label>সময় / Time<input id="incomeTime" type="time" required></label><label>Month / Payment Purpose<input id="incomeMonth" type="text" list="incomeMonthOptions" maxlength="40" placeholder="যেমন: December / Down Payment" required><datalist id="incomeMonthOptions"><option value="January"><option value="February"><option value="March"><option value="April"><option value="May"><option value="June"><option value="July"><option value="August"><option value="September"><option value="October"><option value="November"><option value="December"><option value="Down Payment"></datalist></label>
     <label>Amount (BDT)<input id="incomeAmount" type="number" min="0.01" step="0.01" required></label><label>Reference / রেফারেন্স<input id="incomeRef" type="text" maxlength="100" required></label>
     <label>Bank From / প্রেরক<input id="incomeBankFrom" type="text" maxlength="120" required></label><label>Bank To / প্রাপক<input id="incomeBankTo" type="text" maxlength="120" required></label>
     <div class="wide"><button class="action-btn" id="saveIncomeBtn" type="submit">+ Save Income to Google Sheets</button> <span id="incomeMessage" class="expense-msg" role="status"></span></div>
@@ -120,7 +121,7 @@ table{min-width:max-content}
   </div>
   <div><h2 style="margin:12px 0">Property Purchase · জমি ক্রয়ের ব্যয় এন্ট্রি</h2>
    <form id="expenseForm" class="expense-form">
-    <label>তারিখ / Date<input id="expenseDate" type="date" required></label><label>Amount (BDT)<input id="expenseAmount" type="number" min="0.01" step="0.01" required></label>
+    <label>তারিখ / Date<input id="expenseDate" type="date" required></label><label>সময় / Time<input id="expenseTime" type="time" required></label><label>Amount (BDT)<input id="expenseAmount" type="number" min="0.01" step="0.01" required></label>
     <label>Reference / রেফারেন্স<input id="expenseRef" type="text" maxlength="100" required></label><label>Bank From / প্রেরক<input id="expenseBankFrom" type="text" maxlength="120" required></label>
     <label>Bank To / প্রাপক<input id="expenseBankTo" type="text" maxlength="120" required></label>
     <label class="wide">ব্যয়ের বিবরণ / Property Payment Reason<textarea id="expenseDescription" maxlength="240" placeholder="জমি ক্রয়ের কিস্তি বা পরিশোধের বিবরণ লিখুন" required></textarea></label>
@@ -417,21 +418,23 @@ async function postFinanceEntry(payload,messageId,buttonId,successText){
  }catch(error){msg.textContent='সেভ নিশ্চিত হয়নি: '+error.message+'। Google Sheet যাচাই না করে একই এন্ট্রি আবার দেবেন না.';msg.classList.add('error');console.error('CFA finance entry failed',error);}
  finally{button.disabled=false;}
 }
-function dateParts(dateValue){const d=parseDate(dateValue);if(!d)throw new Error('সঠিক তারিখ দিন');return {month:d.toLocaleDateString('en-US',{month:'long'}),year:String(d.getFullYear())};}
+function dateParts(dateValue){const d=parseDate(dateValue);if(!d)throw new Error('সঠিক তারিখ দিন');return {year:String(d.getFullYear())};}
+function dateTimeValue(dateValue,timeValue){if(!dateValue||!timeValue)throw new Error('সঠিক তারিখ ও সময় দিন');return dateValue+'T'+timeValue+':00';}
+function currentLocalTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function fillIncomeMembers(){$('incomeMember').innerHTML=members.map(m=>'<option value="'+m.key+'">'+safeText(m.bn)+' · '+safeText(m.en)+'</option>').join('');}
-$('incomeDate').value=new Date().toISOString().slice(0,10);$('expenseDate').value=new Date().toISOString().slice(0,10);$('expenseReportMonth').value=new Date().toISOString().slice(0,7);fillIncomeMembers();
+$('incomeDate').value=new Date().toISOString().slice(0,10);$('expenseDate').value=new Date().toISOString().slice(0,10);$('incomeTime').value=currentLocalTime();$('expenseTime').value=currentLocalTime();$('expenseReportMonth').value=new Date().toISOString().slice(0,7);fillIncomeMembers();
 $('incomeForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!adminPassword){$('incomeMessage').textContent='Admin login session পাওয়া যায়নি। আবার লগইন করুন।';$('incomeMessage').classList.add('error');return;}
- const date=$('incomeDate').value,amountValue=Number($('incomeAmount').value),member=$('incomeMember').value,ref=$('incomeRef').value.trim(),bankFrom=$('incomeBankFrom').value.trim(),bankTo=$('incomeBankTo').value.trim();
- if(!date||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo){$('incomeMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('incomeMessage').classList.add('error');return;}
- const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:member,date,ref,amount:amountValue,bankFrom,bankTo,month:p.month,year:p.year},'incomeMessage','saveIncomeBtn','Income entry');
+ const date=$('incomeDate').value,time=$('incomeTime').value,month=$('incomeMonth').value.trim(),amountValue=Number($('incomeAmount').value),member=$('incomeMember').value,ref=$('incomeRef').value.trim(),bankFrom=$('incomeBankFrom').value.trim(),bankTo=$('incomeBankTo').value.trim();
+ if(!date||!time||!month||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo){$('incomeMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('incomeMessage').classList.add('error');return;}
+ const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:member,date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month,year:p.year},'incomeMessage','saveIncomeBtn','Income entry');
  if($('incomeMessage').textContent.includes('যাচাই হয়েছে')){$('incomeAmount').value='';$('incomeRef').value='';}
 });
 $('expenseForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!adminPassword){$('expenseMessage').textContent='Admin login session পাওয়া যায়নি। আবার লগইন করুন।';$('expenseMessage').classList.add('error');return;}
- const date=$('expenseDate').value,amountValue=Number($('expenseAmount').value),ref=$('expenseRef').value.trim(),bankFrom=$('expenseBankFrom').value.trim(),bankTo=$('expenseBankTo').value.trim(),description=$('expenseDescription').value.trim();
- if(!date||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo||!description){$('expenseMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('expenseMessage').classList.add('error');return;}
- const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:'sec-payment',date,ref,amount:amountValue,bankFrom,bankTo,month:description,year:p.year},'expenseMessage','saveExpenseBtn','Property expense');
+ const date=$('expenseDate').value,time=$('expenseTime').value,amountValue=Number($('expenseAmount').value),ref=$('expenseRef').value.trim(),bankFrom=$('expenseBankFrom').value.trim(),bankTo=$('expenseBankTo').value.trim(),description=$('expenseDescription').value.trim();
+ if(!date||!time||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo||!description){$('expenseMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('expenseMessage').classList.add('error');return;}
+ const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:'sec-payment',date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month:description,year:p.year},'expenseMessage','saveExpenseBtn','Property expense');
  if($('expenseMessage').textContent.includes('যাচাই হয়েছে')){$('expenseAmount').value='';$('expenseRef').value='';$('expenseDescription').value='';}
 });
 $('expenseReportMonth').addEventListener('change',renderExpenseManager);
