@@ -62,7 +62,7 @@ def amount_to_cents(value: object) -> int:
         amount = Decimal(str(value).replace(",", "").strip())
     except (InvalidOperation, AttributeError) as exc:
         raise ValueError(f"Invalid transaction amount: {value!r}") from exc
-    if not amount.is_finite() or amount < 0:
+    if not amount.is_finite():
         raise ValueError(f"Invalid transaction amount: {value!r}")
     rounded = amount.quantize(CENT, rounding=ROUND_HALF_UP)
     return int(rounded * 100)
