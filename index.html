@@ -904,5 +904,62 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 })();
 </script>
 
+
+<!-- CFA automatic monthly welcome popup -->
+<style>
+#cfaMonthlyWelcomePopup{position:fixed;inset:0;z-index:2147482990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,12,38,.72);opacity:0;visibility:hidden;pointer-events:none}
+#cfaMonthlyWelcomePopup.cfa-popup-visible{opacity:1;visibility:visible;pointer-events:auto}
+#cfaMonthlyWelcomePopup .cfa-popup-card{position:relative;width:min(100%,420px);padding:28px 22px 22px;text-align:center;color:#241c12;background:linear-gradient(145deg,#fffaf0,#f6efdf);border:2px solid #d4a73a;border-radius:20px;box-shadow:0 22px 65px rgba(0,0,0,.4);font-family:'Anek Bangla','Inter',sans-serif}
+#cfaMonthlyWelcomePopup .cfa-popup-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border:1px solid #d4a73a;border-radius:50%;background:#fffaf0;color:#1b1f5e;font-size:23px;line-height:1;cursor:pointer}
+#cfaMonthlyWelcomePopup .cfa-popup-kicker{color:#8d3a1c;font-size:14px;font-weight:700;margin-bottom:7px}
+#cfaMonthlyWelcomePopup .cfa-popup-title{color:#1b1f5e;font-family:'Noto Serif Bengali','Anek Bangla',serif;font-size:25px;font-weight:800;margin:0 25px 8px}
+#cfaMonthlyWelcomePopup .cfa-popup-month{display:inline-block;padding:4px 15px;margin-bottom:14px;border:1px solid #d4a73a;border-radius:99px;background:#fff3cf;color:#71351e;font-weight:700}
+#cfaMonthlyWelcomePopup .cfa-popup-message{font-size:16px;line-height:1.65;font-weight:650;color:#35291d}
+#cfaMonthlyWelcomePopup .cfa-popup-footer{margin-top:14px;color:#6b5d49;font-size:13px;font-weight:600}
+#cfaMonthlyWelcomePopup .cfa-popup-progress{height:3px;margin:18px 4px 0;overflow:hidden;border-radius:9px;background:#e2d3ac}
+#cfaMonthlyWelcomePopup .cfa-popup-progress span{display:block;width:100%;height:100%;background:#b8532e;transform-origin:left;animation:cfaPopupCountdown 5s linear forwards}
+@keyframes cfaPopupCountdown{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#cfaMonthlyWelcomePopup .cfa-popup-progress span{animation:none}}
+</style>
+<div id="cfaMonthlyWelcomePopup" role="dialog" aria-modal="true" aria-labelledby="cfaMonthlyPopupTitle" aria-describedby="cfaMonthlyPopupMessage" aria-hidden="true">
+  <div class="cfa-popup-card">
+    <button class="cfa-popup-close" type="button" aria-label="বন্ধ করুন">×</button>
+    <div class="cfa-popup-kicker">বন্ধুত্বের স্মারক সমিতি</div>
+    <h2 class="cfa-popup-title" id="cfaMonthlyPopupTitle">আপনাকে স্বাগতম!</h2>
+    <div class="cfa-popup-month" id="cfaMonthlyPopupMonth"></div>
+    <p class="cfa-popup-message" id="cfaMonthlyPopupMessage"></p>
+    <div class="cfa-popup-footer">ধন্যবাদান্তে — বন্ধুত্বের স্মারক সমিতি</div>
+    <div class="cfa-popup-progress" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('cfaMonthlyWelcomePopup');
+  if(!overlay)return;
+  var now=new Date();
+  var monthYear=new Intl.DateTimeFormat('bn-BD',{month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(now);
+  var monthOnly=new Intl.DateTimeFormat('bn-BD',{month:'long',timeZone:'Asia/Dhaka'}).format(now);
+  var monthEl=document.getElementById('cfaMonthlyPopupMonth');
+  var messageEl=document.getElementById('cfaMonthlyPopupMessage');
+  if(monthEl)monthEl.textContent=monthYear;
+  if(messageEl)messageEl.textContent=monthOnly+' মাসের সমিতির চাঁদা সংগ্রহ কার্যক্রম চলমান রয়েছে। সমিতির সকল সম্মানিত সদস্যকে নির্ধারিত মাসিক চাঁদা যথাসময়ে জমা দেওয়ার জন্য আন্তরিক অনুরোধ জানানো যাচ্ছে।';
+  var closed=false,timer;
+  function closePopup(){
+    if(closed)return;
+    closed=true;
+    overlay.classList.remove('cfa-popup-visible');
+    overlay.setAttribute('aria-hidden','true');
+    if(timer)clearTimeout(timer);
+  }
+  var closeButton=overlay.querySelector('.cfa-popup-close');
+  if(closeButton)closeButton.addEventListener('click',closePopup);
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closePopup();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!closed)closePopup();});
+  overlay.classList.add('cfa-popup-visible');
+  overlay.setAttribute('aria-hidden','false');
+  timer=setTimeout(closePopup,5000);
+})();
+</script>
+
 </body>
 </html>
