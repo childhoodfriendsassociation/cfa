@@ -1,9 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "currency": "BDT",
   "source": "CFA public homepage read-only API",
-  "member_count": 9,
+  "last_sync_utc": "2026-12-08T16:49:05Z",
+  "last_sync_dubai": "2026-12-08T20:49:05+04:00",
+  "freshness_max_age_minutes": 60,
+  "source_record_count": 182,
   "transaction_rows_processed": 182,
+  "member_count": 9,
   "shares_total": 12,
   "land_price_bdt": "9100000.00",
   "member_target_total_bdt": "9099999.99",
@@ -334,5 +338,5 @@
       "property_payment_count": 0
     }
   },
-  "sync_note": "Only aggregate totals are stored; individual references and bank details are excluded."
+  "sync_note": "Read-only public data only. Aggregates only; individual references, bank details, credentials and admin data are excluded. A report older than freshness_max_age_minutes must be marked STALE."
 }
