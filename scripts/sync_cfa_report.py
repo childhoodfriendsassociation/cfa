@@ -20,7 +20,7 @@ OUTPUT = Path("cfa-report-data.json")
 LAND_PRICE = Decimal("9100000.00")
 TOTAL_SHARES = 12
 PER_SHARE_PRICE = LAND_PRICE / TOTAL_SHARES
-FRESHNESS_MAX_AGE_MINUTES = 60
+FRESHNESS_MAX_AGE_MINUTES = 120
 DUBAI = ZoneInfo("Asia/Dubai")
 MEMBERS = {
     "awal": ("আবদুল আউয়াল", 1),
