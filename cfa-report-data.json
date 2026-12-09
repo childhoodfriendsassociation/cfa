@@ -1,33 +1,342 @@
 {
-  "schema_version": 3,
+  "schema_version": 2,
   "currency": "BDT",
-  "source": "CFA public homepage API (legacy report snapshot; not yet synchronized from the new Google Sheets read-only API)",
-  "access_mode": "READ_ONLY_PUBLIC_LEGACY",
+  "source": "CFA public homepage read-only API",
   "last_sync_utc": "2026-12-09T02:34:17Z",
   "last_sync_dubai": "2026-12-09T06:34:17+04:00",
   "freshness_max_age_minutes": 120,
+  "source_record_count": 182,
+  "transaction_rows_processed": 182,
   "member_count": 9,
-  "expected_member_count": 9,
+  "shares_total": 12,
+  "land_price_bdt": "9100000.00",
+  "member_target_total_bdt": "9099999.99",
   "member_deposited_total_bdt": "6366990.22",
-  "member_transaction_count": 148,
-  "member_invalid_amount_rows": 0,
-  "missing_member_tabs": [],
-  "property_payment_status": "available",
+  "member_remaining_due_total_bdt": "2733009.77",
   "property_paid_total_bdt": "6319333.33",
-  "property_transaction_count": 34,
-  "property_invalid_amount_rows": 0,
-  "unavailable_reports": {
-    "outstanding": "not_recorded_or_calculation_rule_not_verified",
-    "income": "not_recorded",
-    "expense": "not_recorded",
-    "cashBalance": "not_recorded",
-    "bankBalance": "not_recorded",
-    "reconciliation": "not_recorded"
+  "fund_balance_bdt": "47656.89",
+  "members": {
+    "awal": {
+      "name": "আবদুল আউয়াল",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "613333.33",
+      "remaining_due_bdt": "145000.00",
+      "monthly": {
+        "2026-02": {
+          "deposited_bdt": "30000.00",
+          "transaction_count": 2
+        },
+        "2026-03": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-04": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-05": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-06": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-07": {
+          "deposited_bdt": "240000.00",
+          "transaction_count": 4
+        },
+        "2026-08": {
+          "deposited_bdt": "130000.00",
+          "transaction_count": 3
+        },
+        "2026-09": {
+          "deposited_bdt": "58000.00",
+          "transaction_count": 2
+        },
+        "2026-10": {
+          "deposited_bdt": "15111.73",
+          "transaction_count": 2
+        },
+        "2026-11": {
+          "deposited_bdt": "65221.60",
+          "transaction_count": 2
+        },
+        "2026-12": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        }
+      }
+    },
+    "arif": {
+      "name": "আরিফ হোসেন",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "311685.29",
+      "remaining_due_bdt": "446648.04",
+      "monthly": {
+        "2026-07": {
+          "deposited_bdt": "100000.00",
+          "transaction_count": 7
+        },
+        "2026-09": {
+          "deposited_bdt": "100000.00",
+          "transaction_count": 4
+        },
+        "2026-10": {
+          "deposited_bdt": "50000.00",
+          "transaction_count": 2
+        },
+        "2026-11": {
+          "deposited_bdt": "30930.90",
+          "transaction_count": 2
+        },
+        "2026-12": {
+          "deposited_bdt": "30754.39",
+          "transaction_count": 2
+        }
+      }
+    },
+    "babor": {
+      "name": "বাবর পাটোয়ারী",
+      "shares": 2,
+      "target_bdt": "1516666.67",
+      "lifetime_deposited_bdt": "1096638.27",
+      "remaining_due_bdt": "420028.40",
+      "monthly": {
+        "2026-03": {
+          "deposited_bdt": "100000.00",
+          "transaction_count": 4
+        },
+        "2026-07": {
+          "deposited_bdt": "405000.00",
+          "transaction_count": 7
+        },
+        "2026-08": {
+          "deposited_bdt": "499554.44",
+          "transaction_count": 4
+        },
+        "2026-09": {
+          "deposited_bdt": "30583.83",
+          "transaction_count": 2
+        },
+        "2026-10": {
+          "deposited_bdt": "30750.00",
+          "transaction_count": 2
+        },
+        "2026-11": {
+          "deposited_bdt": "30750.00",
+          "transaction_count": 2
+        }
+      }
+    },
+    "babul": {
+      "name": "বাবুল হোসেন",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "180000.00",
+      "remaining_due_bdt": "578333.33",
+      "monthly": {
+        "2026-08": {
+          "deposited_bdt": "180000.00",
+          "transaction_count": 12
+        }
+      }
+    },
+    "jasim": {
+      "name": "জসিম উদ্দিন",
+      "shares": 2,
+      "target_bdt": "1516666.67",
+      "lifetime_deposited_bdt": "1000000.00",
+      "remaining_due_bdt": "516666.67",
+      "monthly": {
+        "2026-03": {
+          "deposited_bdt": "60000.00",
+          "transaction_count": 2
+        },
+        "2026-07": {
+          "deposited_bdt": "250000.00",
+          "transaction_count": 6
+        },
+        "2026-08": {
+          "deposited_bdt": "500000.00",
+          "transaction_count": 3
+        },
+        "2026-09": {
+          "deposited_bdt": "130000.00",
+          "transaction_count": 2
+        },
+        "2026-10": {
+          "deposited_bdt": "30000.00",
+          "transaction_count": 1
+        },
+        "2026-11": {
+          "deposited_bdt": "30000.00",
+          "transaction_count": 1
+        }
+      }
+    },
+    "main": {
+      "name": "মঈন উদ্দিন",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "592000.00",
+      "remaining_due_bdt": "166333.33",
+      "monthly": {
+        "2026-04": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-07": {
+          "deposited_bdt": "290000.00",
+          "transaction_count": 8
+        },
+        "2026-08": {
+          "deposited_bdt": "217000.00",
+          "transaction_count": 5
+        },
+        "2026-09": {
+          "deposited_bdt": "30000.00",
+          "transaction_count": 1
+        },
+        "2026-10": {
+          "deposited_bdt": "40000.00",
+          "transaction_count": 3
+        }
+      }
+    },
+    "saiem": {
+      "name": "মোঃ সায়েম",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "803333.33",
+      "remaining_due_bdt": "-45000.00",
+      "monthly": {
+        "2026-07": {
+          "deposited_bdt": "758333.33",
+          "transaction_count": 9
+        },
+        "2026-09": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-10": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-11": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        }
+      }
+    },
+    "selim": {
+      "name": "সেলিম পাটোয়ারী",
+      "shares": 1,
+      "target_bdt": "758333.33",
+      "lifetime_deposited_bdt": "120000.00",
+      "remaining_due_bdt": "638333.33",
+      "monthly": {
+        "2026-08": {
+          "deposited_bdt": "90000.00",
+          "transaction_count": 6
+        },
+        "2026-11": {
+          "deposited_bdt": "30000.00",
+          "transaction_count": 2
+        }
+      }
+    },
+    "sanawer": {
+      "name": "সানোয়ার কাদের",
+      "shares": 2,
+      "target_bdt": "1516666.67",
+      "lifetime_deposited_bdt": "1650000.00",
+      "remaining_due_bdt": "-133333.33",
+      "monthly": {
+        "2026-07": {
+          "deposited_bdt": "1650000.00",
+          "transaction_count": 14
+        },
+        "2026-08": {
+          "deposited_bdt": "200000.00",
+          "transaction_count": 9
+        },
+        "2026-09": {
+          "deposited_bdt": "-200000.00",
+          "transaction_count": 2
+        }
+      }
+    }
   },
-  "data_quality_warnings": [
-    "STALE: this legacy snapshot is older than the 120-minute freshness limit.",
-    "This snapshot has not yet been validated against the new Google Sheets read-only reporting API."
-  ],
-  "privacy_note": "No member names, individual balances, transaction rows, bank fields, references, sender details, or receipt numbers are published.",
-  "sync_note": "Legacy aggregate snapshot only. Do not treat as live. The new read-only Sheets API workflow must replace this snapshot after secure setup and validation."
+  "monthly_totals": {
+    "2026-02": {
+      "member_deposits_bdt": "30000.00",
+      "member_transaction_count": 2,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    },
+    "2026-03": {
+      "member_deposits_bdt": "175000.00",
+      "member_transaction_count": 7,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    },
+    "2026-04": {
+      "member_deposits_bdt": "30000.00",
+      "member_transaction_count": 2,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    },
+    "2026-05": {
+      "member_deposits_bdt": "15000.00",
+      "member_transaction_count": 1,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    },
+    "2026-06": {
+      "member_deposits_bdt": "15000.00",
+      "member_transaction_count": 1,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    },
+    "2026-07": {
+      "member_deposits_bdt": "3693333.33",
+      "member_transaction_count": 55,
+      "property_payments_bdt": "3958333.33",
+      "property_payment_count": 17
+    },
+    "2026-08": {
+      "member_deposits_bdt": "1816554.44",
+      "member_transaction_count": 42,
+      "property_payments_bdt": "1800000.00",
+      "property_payment_count": 13
+    },
+    "2026-09": {
+      "member_deposits_bdt": "163583.83",
+      "member_transaction_count": 14,
+      "property_payments_bdt": "180000.00",
+      "property_payment_count": 1
+    },
+    "2026-10": {
+      "member_deposits_bdt": "180861.73",
+      "member_transaction_count": 11,
+      "property_payments_bdt": "181000.00",
+      "property_payment_count": 2
+    },
+    "2026-11": {
+      "member_deposits_bdt": "201902.50",
+      "member_transaction_count": 10,
+      "property_payments_bdt": "200000.00",
+      "property_payment_count": 1
+    },
+    "2026-12": {
+      "member_deposits_bdt": "45754.39",
+      "member_transaction_count": 3,
+      "property_payments_bdt": "0.00",
+      "property_payment_count": 0
+    }
+  },
+  "sync_note": "Read-only public data only. Aggregates only; individual references, bank details, credentials and admin data are excluded. A report older than freshness_max_age_minutes must be marked STALE."
 }
