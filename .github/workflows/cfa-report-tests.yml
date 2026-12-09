@@ -1,0 +1,31 @@
+name: CFA Read-only Report Tests
+
+on:
+  push:
+    branches:
+      - feature/cfa-readonly-sheets-alignment
+    paths:
+      - "scripts/sync_cfa_report.py"
+      - "scripts/test_sync_cfa_report.py"
+      - ".github/workflows/cfa-report-tests.yml"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/sync_cfa_report.py scripts/test_sync_cfa_report.py
+      - name: Run privacy and aggregate tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v

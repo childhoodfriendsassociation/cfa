@@ -1,16 +1,15 @@
 name: CFA Public Report Data Sync
 
 on:
-  # Hourly sync balances freshness with a clean, maintainable Git history.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
   push:
     paths:
       - "scripts/sync_cfa_report.py"
+      - "scripts/test_sync_cfa_report.py"
       - ".github/workflows/cfa-data-sync.yml"
 
-# The workflow only writes the generated aggregate report file.
 permissions:
   contents: write
 
@@ -20,6 +19,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,21 +31,35 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Fetch and validate public CFA data
+      - name: Test aggregate transformation and privacy guards
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Fetch and validate private read-only Sheets summary
+        env:
+          CFA_READONLY_API_URL: ${{ secrets.CFA_READONLY_API_URL }}
         run: python scripts/sync_cfa_report.py
 
-      - name: Verify report metadata
+      - name: Verify public report metadata and privacy
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           data = json.loads(Path("cfa-report-data.json").read_text(encoding="utf-8"))
-          required = ["last_sync_utc", "last_sync_dubai", "freshness_max_age_minutes"]
-          missing = [key for key in required if not data.get(key)]
+          required = [
+              "last_sync_utc", "last_sync_dubai", "freshness_max_age_minutes",
+              "member_deposited_total_bdt", "member_count", "expected_member_count",
+              "property_payment_status", "privacy_note",
+          ]
+          missing = [key for key in required if key not in data]
           if missing:
-              raise SystemExit(f"Missing sync metadata: {missing}")
+              raise SystemExit(f"Missing report fields: {missing}")
+          if data["expected_member_count"] != 9:
+              raise SystemExit("Unexpected CFA member count")
+          if "No member names" not in data["privacy_note"]:
+              raise SystemExit("Public privacy note is missing")
           print("Sync timestamp:", data["last_sync_dubai"])
           print("Freshness threshold:", data["freshness_max_age_minutes"], "minutes")
+          print("Member coverage:", data["member_count"], "/", data["expected_member_count"])
           PY
 
       - name: Commit aggregate report data only when changed
@@ -57,5 +71,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update CFA public report aggregates and sync status"
+          git commit -m "Update CFA public aggregate report and sync status"
           git push
