@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "scripts/sync_cfa_report.py"
+      - "scripts/test_sync_cfa_report.py"
       - ".github/workflows/cfa-data-sync.yml"
 
 permissions:
@@ -29,6 +30,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+
+      - name: Test aggregate transformation and privacy guards
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
 
       - name: Fetch and validate private read-only Sheets summary
         env:
