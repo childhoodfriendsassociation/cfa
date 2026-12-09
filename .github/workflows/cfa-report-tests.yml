@@ -8,6 +8,9 @@ on:
       - "scripts/sync_cfa_report.py"
       - "scripts/test_sync_cfa_report.py"
       - ".github/workflows/cfa-report-tests.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
