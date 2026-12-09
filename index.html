@@ -157,6 +157,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!impor
 #sec-directory .member-email-link{font-size:16px;}
 #sec-directory .member-email-link strong{font-size:16px;font-weight:800;}
 @media(max-width:600px){#sec-directory .member-card{gap:9px;padding:14px 12px 18px;}#sec-directory .member-avatar{width:54px;height:54px;}#sec-directory .member-contact-link{font-size:12px;}#sec-directory .member-email-link{font-size:16px;}}
+
+.cfa-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;gap:6px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#171b4d,#0f1238);border-top:2px solid #d4a73a;box-shadow:0 -5px 18px rgba(15,18,56,.24);scrollbar-width:thin}
+.cfa-bottom-nav button{flex:0 0 auto;min-width:76px;border:1px solid #d4a73a66;border-radius:10px;background:transparent;color:#f1d98f;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.cfa-bottom-nav button.active,.cfa-bottom-nav button:focus-visible{background:#d4a73a33;border-color:#d4a73a;color:#fff;outline:none}
+body{padding-bottom:88px}@media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
 
 <style id="cfa-responsive-polish">
@@ -961,5 +966,7 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 })();
 </script>
 
+<nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Home Page Sections"><button type="button" data-home-target="home" class="active">⌂ Home</button><button type="button" data-home-target="sec-directory">☷ Directory</button><button type="button" data-home-target="sec-awal">Abdul Awal</button><button type="button" data-home-target="sec-arif">Arif</button><button type="button" data-home-target="sec-babor">Babor</button><button type="button" data-home-target="sec-babul">Babul</button><button type="button" data-home-target="sec-jasim">Jasim</button><button type="button" data-home-target="sec-main">Main</button><button type="button" data-home-target="sec-saiem">Saiem</button><button type="button" data-home-target="sec-selim">Selim</button><button type="button" data-home-target="sec-sanawer">Sanawer</button><button type="button" data-home-target="sec-payment">🏡 Property</button></nav>
+<script>(function(){const nav=document.getElementById('cfaHomeSectionNav');if(!nav)return;nav.addEventListener('click',function(e){const b=e.target.closest('[data-home-target]');if(!b)return;const target=b.getAttribute('data-home-target');if(target==='home')showHomepage();else openMemberPage(target);nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});})();</script>
 </body>
 </html>
