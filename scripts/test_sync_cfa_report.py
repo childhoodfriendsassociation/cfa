@@ -1,3 +1,4 @@
+# Regression tests for the summary-only public report adapter.
 import json
 import sys
 import tempfile
