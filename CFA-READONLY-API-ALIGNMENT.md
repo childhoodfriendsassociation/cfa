@@ -7,6 +7,9 @@ transaction API, admin login, or transaction-writing workflow. Those are separat
 and must continue to be treated as a different integration until separately
 reviewed.
 
+Automated transformation/privacy tests live in `scripts/test_sync_cfa_report.py`
+and run through `.github/workflows/cfa-report-tests.yml` on feature-branch pushes.
+
 ## Data flow
 1. The Apps Script read-only API reads the nine member tabs and `sec_payment`.
 2. The API returns totals and data-quality counts only; it does not return
