@@ -144,6 +144,12 @@ footer::after{content:"";display:block;height:20px;width:min(220px,70%);margin:1
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,167,58,.35)}
 @media(max-width:600px){.nav-menu{max-width:100%;overflow-x:auto;justify-content:flex-start;padding:0 6px;scrollbar-width:thin}.portal-nav-link{flex-shrink:0}body{padding-top:112px}header h2{font-size:24px}header h1{font-size:13px}.association-logo{width:86px;height:86px}.glass-marquee-track{font-size:13px}.nav-btn{font-size:11.5px;padding:4px 5px}th,td{padding:5px 6px;font-size:12px}}
 @media print{body{padding:0!important;-webkit-print-color-adjust:exact!important}.navbar,.top-widgets-bar,.modal-overlay,.admin-entry-panel,.complaint-box,footer,#loadingOverlay{display:none!important}.container{box-shadow:none!important;max-width:100%!important}.section-block{display:none!important}.section-block.active{display:block!important}.print-only-footer{display:block!important}}
+
+.cfa-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));background:linear-gradient(180deg,#171b4d,#0f1238);border-top:2px solid var(--gold);box-shadow:0 -5px 18px rgba(15,18,56,.24);scrollbar-width:thin}
+.cfa-bottom-nav button{flex:0 0 auto;min-width:72px;border:1px solid rgba(212,167,58,.35);border-radius:10px;background:transparent;color:var(--goldl);padding:7px 9px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.cfa-bottom-nav button.active,.cfa-bottom-nav button:focus-visible{background:rgba(212,167,58,.22);border-color:var(--gold);color:#fff;outline:none}
+body{padding-bottom:88px}
+@media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
 </head>
 <body>
@@ -471,10 +477,12 @@ function logoutAdmin(){
 isAdminMode=false;globalAdminToken="";document.getElementById("discreteAdminBtn").style.display="inline-flex";document.getElementById("universalAdminPanel").style.display="none";document.getElementById("whatsappShareBtn").style.display="none";document.getElementById("messengerShareBtn").style.display="none";
 }
 function showHomepage(){
+setHomeBottomActive("sec-welcome");
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 document.getElementById("sec-welcome").classList.add("active");document.getElementById("pageDynamicTitle").textContent="CFA Homepage";
 }
 function openMemberPage(id){
+setHomeBottomActive(id);
 document.querySelectorAll(".section-block").forEach(s=>s.classList.remove("active"));
 let target=document.getElementById(id);
 if(target){
@@ -745,5 +753,9 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 });
 })();
 </script>
+
+<nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Home Page Sections">
+<button type="button" data-home-target="sec-welcome" class="active" onclick="openMemberPage('sec-welcome')">⌂ Home</button><button type="button" data-home-target="sec-directory" onclick="openMemberPage('sec-directory')">☷ Directory</button><button type="button" data-home-target="sec-awal" onclick="openMemberPage('sec-awal')">Awal</button><button type="button" data-home-target="sec-arif" onclick="openMemberPage('sec-arif')">Arif</button><button type="button" data-home-target="sec-babor" onclick="openMemberPage('sec-babor')">Babor</button><button type="button" data-home-target="sec-babul" onclick="openMemberPage('sec-babul')">Babul</button><button type="button" data-home-target="sec-jasim" onclick="openMemberPage('sec-jasim')">Jasim</button><button type="button" data-home-target="sec-main" onclick="openMemberPage('sec-main')">Main</button><button type="button" data-home-target="sec-saiem" onclick="openMemberPage('sec-saiem')">Saiem</button><button type="button" data-home-target="sec-selim" onclick="openMemberPage('sec-selim')">Selim</button><button type="button" data-home-target="sec-sanawer" onclick="openMemberPage('sec-sanawer')">Sanawer</button><button type="button" data-home-target="sec-payment" onclick="openMemberPage('sec-payment')">Property</button>
+</nav><script>function setHomeBottomActive(id){document.querySelectorAll('#cfaHomeSectionNav [data-home-target]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-home-target')===id));}</script>
 </body>
 </html>
