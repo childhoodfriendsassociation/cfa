@@ -161,6 +161,7 @@ const members=[
 ];
 const $=id=>document.getElementById(id);
 let dashboardState=null,adminPassword='',currentStatementRows=[],currentStatementMember=null;
+window.cfaSetAdminPassword=function(value){adminPassword=value||'';};
 
 const money=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)+' BDT';
 const amount=v=>{const n=Number(String(v??'').replace(/,/g,'').trim());return Number.isFinite(n)?n:0};
@@ -508,7 +509,7 @@ form.addEventListener('submit',async function(event){
   if(!response.ok)throw new Error('HTTP '+response.status);
   const result=await response.json();
   if(!result||result.success!==true){error.textContent='Password সঠিক নয়। আবার চেষ্টা করুন।';return;}
-  window.cfaAdminSessionPassword=value;password.value='';
+  window.cfaAdminSessionPassword=value;if(typeof window.cfaSetAdminPassword==='function')window.cfaSetAdminPassword(value);password.value='';
   login.classList.add('hidden');dashboard.classList.remove('hidden');
   document.getElementById('refreshBtn').classList.remove('hidden');
   document.getElementById('logoutBtn').classList.remove('hidden');
