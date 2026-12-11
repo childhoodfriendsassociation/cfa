@@ -278,7 +278,9 @@ function legacyCfaReceiptNumber(target,t){
 }
 function isNewCfaReceiptNumber(value,target){
  const expected=target==='sec-payment'?'PROPERTY':'MEMBER';
- return new RegExp('^CFA-'+expected+'-\\d{8}-\\d{6}-[A-F0-9]{8}(receiptNo){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(receiptNo);}else{const el=document.createElement('textarea');el.value=receiptNo;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Clipboard unavailable');}alert('Receipt Number copied: '+receiptNo);}catch(err){console.error('CFA receipt copy failed',err);alert('Receipt Number কপি করা যায়নি। Browser clipboard permission পরীক্ষা করুন।');}}
+ return new RegExp('^CFA-'+expected+'-\\d{8}-\\d{6}-[A-F0-9]{8}$').test(String(value||''));
+}
+async function copyReceiptNumber(receiptNo){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(receiptNo);}else{const el=document.createElement('textarea');el.value=receiptNo;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Clipboard unavailable');}alert('Receipt Number copied: '+receiptNo);}catch(err){console.error('CFA receipt copy failed',err);alert('Receipt Number কপি করা যায়নি। Browser clipboard permission পরীক্ষা করুন।');}}
 function renderExpenseManager(){
  if(!dashboardState)return;const month=selectedReportMonth(),rows=getExpensesForMonth(month),expenseTotal=rows.reduce((a,x)=>a+x.amount,0),income=getIncomeForMonth(month);
  $('reportIncome').textContent=money(income);$('reportExpense').textContent=money(expenseTotal);$('reportNet').textContent=money(income-expenseTotal);
