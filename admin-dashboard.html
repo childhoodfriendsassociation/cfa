@@ -261,8 +261,29 @@ function exportMemberLedger(){
 function getIncomeForMonth(key){return dashboardState?dashboardState.all.filter(x=>monthKey(x.date)===key).reduce((a,x)=>a+x.amount,0):0;}
 function getExpensesForMonth(key){return dashboardState?dashboardState.payments.filter(x=>monthKey(x.date)===key):[];}
 function selectedReportMonth(){return $('expenseReportMonth').value||new Date().toISOString().slice(0,7);}
-function propertyReceiptNumber(index,transaction){const x=transaction||(dashboardState&&dashboardState.payments.slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER))[index]);return x&&x.receiptNo?x.receiptNo:'CFA-PROPERTY-'+String(index+1).padStart(4,'0');}
-function memberReceiptNumber(t,m,rows=[]){if(t&&t.receiptNo)return t.receiptNo;const d=parseDate(t.date),date=d?String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'):'UNDATED';const fp=[m.key,t.date,t.ref,t.amount,t.bankFrom,t.bankTo].map(v=>String(v??'').trim()).join('|');let h=2166136261;for(let i=0;i<fp.length;i++){h^=fp.charCodeAt(i);h=Math.imul(h,16777619);}const source=dashboardState&&Array.isArray(dashboardState.all)?dashboardState.all.filter(x=>x.member===m.bn):(Array.isArray(rows)?rows:[]);const chronological=source.slice().sort((a,b)=>{const da=parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER,db=parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER;return da-db;});let idx=chronological.findIndex(x=>x===t);if(idx<0){const fallback=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER));idx=fallback.findIndex(x=>x===t);}const ordinal=idx>=0?idx+1:1;return 'CFA-MEMBER-'+date+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-7)+'-'+String(ordinal).padStart(2,'0');}
+function legacyCfaReceiptNumber(target,t){
+ const raw=String(t&&t.date!=null?t.date:'').trim();
+ let dateStamp='UNDATED',timeStamp='000000';
+ let m=raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+ if(m){dateStamp=m[1]+m[2].padStart(2,'0')+m[3].padStart(2,'0');timeStamp=m[4].padStart(2,'0')+m[5]+(m[6]||'00');}
+ else {
+  m=raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(m){dateStamp=m[3]+m[2].padStart(2,'0')+m[1].padStart(2,'0');timeStamp=m[4].padStart(2,'0')+m[5]+(m[6]||'00');}
+  else {const d=parseDate(raw);if(d)dateStamp=String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+ }
+ const fp=[target,raw,t&&t.ref,t&&t.amount,t&&t.bankFrom,t&&t.bankTo].map(v=>String(v??'').trim()).join('|');
+ let h=2166136261;for(let i=0;i<fp.length;i++){h^=fp.charCodeAt(i);h=Math.imul(h,16777619);}
+ const suffix=(h>>>0).toString(16).toUpperCase().padStart(8,'0');
+ return 'CFA-'+(target==='sec-payment'?'PROPERTY':'MEMBER')+'-'+dateStamp+'-'+timeStamp+'-'+suffix;
+}
+function propertyReceiptNumber(index,transaction){
+ const x=transaction||(dashboardState&&dashboardState.payments.slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER))[index]);
+ return x&&x.receiptNo?x.receiptNo:legacyCfaReceiptNumber('sec-payment',x);
+}
+function memberReceiptNumber(t,m,rows=[]){
+ if(t&&t.receiptNo)return t.receiptNo;
+ return legacyCfaReceiptNumber(m.key,t);
+}
 async function copyReceiptNumber(receiptNo){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(receiptNo);}else{const el=document.createElement('textarea');el.value=receiptNo;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Clipboard unavailable');}alert('Receipt Number copied: '+receiptNo);}catch(err){console.error('CFA receipt copy failed',err);alert('Receipt Number কপি করা যায়নি। Browser clipboard permission পরীক্ষা করুন।');}}
 function renderExpenseManager(){
  if(!dashboardState)return;const month=selectedReportMonth(),rows=getExpensesForMonth(month),expenseTotal=rows.reduce((a,x)=>a+x.amount,0),income=getIncomeForMonth(month);
