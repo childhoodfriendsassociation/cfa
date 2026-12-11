@@ -173,10 +173,10 @@ if(!Array.isArray(data))throw new Error('ডাটা ফরম্যাট স�
 const sums=Object.fromEntries(members.map(m=>[m.key,0])),current=Object.fromEntries(members.map(m=>[m.key,0]));
 const all=[],payments=[];const now=new Date();
 for(const item of data){if(!item||typeof item!=='object')continue;const key=String(item.target??'');const value=amount(item.amount);
-if(key==='sec-payment'){payments.push({date:item.date,ref:item.ref,bankFrom:item.senderBank||item.bankFrom,bankTo:item.receiverBank||item.bankTo,description:item.reasonTitle||item.month||'সম্পত্তি ক্রয়/পরিশোধ',member:'সম্পত্তি',amount:value});continue;}
+if(key==='sec-payment'){payments.push({date:item.date,ref:item.ref,receiptNo:item.sender||item.receiptNo||'',bankFrom:item.senderBank||item.bankFrom,bankTo:item.receiverBank||item.bankTo,description:item.reasonTitle||item.month||'সম্পত্তি ক্রয়/পরিশোধ',member:'সম্পত্তি',amount:value});continue;}
 if(!Object.prototype.hasOwnProperty.call(sums,key))continue;
 sums[key]+=value;if(isThisMonth(item.date,now))current[key]+=value;
-all.push({date:item.date,ref:item.ref,bankFrom:item.bankFrom,bankTo:item.bankTo,member:members.find(m=>m.key===key).bn,amount:value});
+all.push({date:item.date,ref:item.ref,receiptNo:item.sender||item.receiptNo||'',bankFrom:item.bankFrom,bankTo:item.bankTo,member:members.find(m=>m.key===key).bn,amount:value});
 }
 const depositTotal=Object.values(sums).reduce((a,b)=>a+b,0),targetTotal=members.reduce((a,m)=>a+m.shares*PER_SHARE_PRICE,0),dueTotal=targetTotal-depositTotal,propertyTotal=payments.reduce((a,p)=>a+p.amount,0);
 $('totalDeposits').textContent=money(depositTotal);$('totalTarget').textContent=money(targetTotal);$('totalDue').textContent=money(dueTotal);$('propertyPaid').textContent=money(propertyTotal);
@@ -261,8 +261,8 @@ function exportMemberLedger(){
 function getIncomeForMonth(key){return dashboardState?dashboardState.all.filter(x=>monthKey(x.date)===key).reduce((a,x)=>a+x.amount,0):0;}
 function getExpensesForMonth(key){return dashboardState?dashboardState.payments.filter(x=>monthKey(x.date)===key):[];}
 function selectedReportMonth(){return $('expenseReportMonth').value||new Date().toISOString().slice(0,7);}
-function propertyReceiptNumber(index){return 'CFA-PROPERTY-'+String(index+1).padStart(4,'0');}
-function memberReceiptNumber(t,m,rows=[]){const d=parseDate(t.date),date=d?String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'):'UNDATED';const fp=[m.key,t.date,t.ref,t.amount,t.bankFrom,t.bankTo].map(v=>String(v??'').trim()).join('|');let h=2166136261;for(let i=0;i<fp.length;i++){h^=fp.charCodeAt(i);h=Math.imul(h,16777619);}const source=dashboardState&&Array.isArray(dashboardState.all)?dashboardState.all.filter(x=>x.member===m.bn):(Array.isArray(rows)?rows:[]);const chronological=source.slice().sort((a,b)=>{const da=parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER,db=parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER;return da-db;});let idx=chronological.findIndex(x=>x===t);if(idx<0){const fallback=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER));idx=fallback.findIndex(x=>x===t);}const ordinal=idx>=0?idx+1:1;return 'CFA-MEMBER-'+date+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-7)+'-'+String(ordinal).padStart(2,'0');}
+function propertyReceiptNumber(index,transaction){const x=transaction||(dashboardState&&dashboardState.payments.slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER))[index]);return x&&x.receiptNo?x.receiptNo:'CFA-PROPERTY-'+String(index+1).padStart(4,'0');}
+function memberReceiptNumber(t,m,rows=[]){if(t&&t.receiptNo)return t.receiptNo;const d=parseDate(t.date),date=d?String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'):'UNDATED';const fp=[m.key,t.date,t.ref,t.amount,t.bankFrom,t.bankTo].map(v=>String(v??'').trim()).join('|');let h=2166136261;for(let i=0;i<fp.length;i++){h^=fp.charCodeAt(i);h=Math.imul(h,16777619);}const source=dashboardState&&Array.isArray(dashboardState.all)?dashboardState.all.filter(x=>x.member===m.bn):(Array.isArray(rows)?rows:[]);const chronological=source.slice().sort((a,b)=>{const da=parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER,db=parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER;return da-db;});let idx=chronological.findIndex(x=>x===t);if(idx<0){const fallback=(Array.isArray(rows)?rows:[]).slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER));idx=fallback.findIndex(x=>x===t);}const ordinal=idx>=0?idx+1:1;return 'CFA-MEMBER-'+date+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-7)+'-'+String(ordinal).padStart(2,'0');}
 async function copyReceiptNumber(receiptNo){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(receiptNo);}else{const el=document.createElement('textarea');el.value=receiptNo;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Clipboard unavailable');}alert('Receipt Number copied: '+receiptNo);}catch(err){console.error('CFA receipt copy failed',err);alert('Receipt Number কপি করা যায়নি। Browser clipboard permission পরীক্ষা করুন।');}}
 function renderExpenseManager(){
  if(!dashboardState)return;const month=selectedReportMonth(),rows=getExpensesForMonth(month),expenseTotal=rows.reduce((a,x)=>a+x.amount,0),income=getIncomeForMonth(month);
@@ -424,6 +424,13 @@ async function postFinanceEntry(payload,messageId,buttonId,successText){
  finally{button.disabled=false;}
 }
 function dateParts(dateValue){const d=parseDate(dateValue);if(!d)throw new Error('সঠিক তারিখ দিন');return {year:String(d.getFullYear())};}
+function generateCfaReceiptNo(target,dateValue,timeValue){
+ const dateStamp=String(dateValue||'').replace(/[^0-9]/g,'').slice(0,8)||new Date().toISOString().slice(0,10).replace(/-/g,'');
+ const timeStamp=String(timeValue||'00:00').replace(/[^0-9]/g,'').padEnd(4,'0').slice(0,4)+'00';
+ const bytes=new Uint8Array(4);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+ const suffix=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ return 'CFA-'+(target==='sec-payment'?'PROPERTY':'MEMBER')+'-'+dateStamp+'-'+timeStamp+'-'+suffix;
+}
 function dateTimeValue(dateValue,timeValue){if(!dateValue||!timeValue)throw new Error('সঠিক তারিখ ও সময় দিন');return dateValue+'T'+timeValue+':00';}
 function currentLocalTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function fillIncomeMembers(){$('incomeMember').innerHTML=members.map(m=>'<option value="'+m.key+'">'+safeText(m.bn)+' · '+safeText(m.en)+'</option>').join('');}
@@ -432,14 +439,14 @@ $('incomeForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!adminPassword){$('incomeMessage').textContent='Admin login session পাওয়া যায়নি। আবার লগইন করুন।';$('incomeMessage').classList.add('error');return;}
  const date=$('incomeDate').value,time=$('incomeTime').value,month=$('incomeMonth').value.trim(),amountValue=Number($('incomeAmount').value),member=$('incomeMember').value,ref=$('incomeRef').value.trim(),bankFrom=$('incomeBankFrom').value.trim(),bankTo=$('incomeBankTo').value.trim();
  if(!date||!time||!month||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo){$('incomeMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('incomeMessage').classList.add('error');return;}
- const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:member,date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month,year:p.year},'incomeMessage','saveIncomeBtn','Income entry');
+ const p=dateParts(date),receiptNo=generateCfaReceiptNo(member,date,time);await postFinanceEntry({action:'save_transaction',adminPassword,target:member,date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month,year:p.year,receiptNo},'incomeMessage','saveIncomeBtn','Income entry');
  if($('incomeMessage').textContent.includes('যাচাই হয়েছে')){$('incomeAmount').value='';$('incomeRef').value='';}
 });
 $('expenseForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!adminPassword){$('expenseMessage').textContent='Admin login session পাওয়া যায়নি। আবার লগইন করুন।';$('expenseMessage').classList.add('error');return;}
  const date=$('expenseDate').value,time=$('expenseTime').value,amountValue=Number($('expenseAmount').value),ref=$('expenseRef').value.trim(),bankFrom=$('expenseBankFrom').value.trim(),bankTo=$('expenseBankTo').value.trim(),description=$('expenseDescription').value.trim();
  if(!date||!time||!Number.isFinite(amountValue)||amountValue<=0||!ref||!bankFrom||!bankTo||!description){$('expenseMessage').textContent='সব তথ্য সঠিকভাবে পূরণ করুন।';$('expenseMessage').classList.add('error');return;}
- const p=dateParts(date);await postFinanceEntry({action:'save_transaction',adminPassword,target:'sec-payment',date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month:description,year:p.year},'expenseMessage','saveExpenseBtn','Property expense');
+ const p=dateParts(date),receiptNo=generateCfaReceiptNo('sec-payment',date,time);await postFinanceEntry({action:'save_transaction',adminPassword,target:'sec-payment',date:dateTimeValue(date,time),ref,amount:amountValue,bankFrom,bankTo,month:description,year:p.year,receiptNo},'expenseMessage','saveExpenseBtn','Property expense');
  if($('expenseMessage').textContent.includes('যাচাই হয়েছে')){$('expenseAmount').value='';$('expenseRef').value='';$('expenseDescription').value='';}
 });
 $('expenseReportMonth').addEventListener('change',renderExpenseManager);
