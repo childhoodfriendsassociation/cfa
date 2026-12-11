@@ -161,7 +161,6 @@ const members=[
 ];
 const $=id=>document.getElementById(id);
 let dashboardState=null,adminPassword='',currentStatementRows=[],currentStatementMember=null;
-window.cfaSetAdminPassword=function(value){adminPassword=value||'';};
 
 const money=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)+' BDT';
 const amount=v=>{const n=Number(String(v??'').replace(/,/g,'').trim());return Number.isFinite(n)?n:0};
@@ -193,8 +192,7 @@ $('lastUpdated').textContent='সর্বশেষ আপডেট: '+new Date(
 $('memberSearch').dispatchEvent(new Event('input'));renderExpenseManager();
 }
 async function loadData(){const b=$('refreshBtn');b.disabled=true;b.textContent='লোড হচ্ছে…';try{const r=await fetch(API_URL,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();render(data);}catch(e){alert('সর্বশেষ ডাটা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');console.error('CFA dashboard read failed',e);}finally{b.disabled=false;b.textContent='↻ Refresh';}}
-// Login is handled by the isolated bootstrap below.
-
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('password').value.trim();if(!p)return;const b=$('loginBtn');b.disabled=true;b.textContent='যাচাই হচ্ছে…';$('loginError').textContent='';try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verify_admin',password:p})});if(!r.ok)throw new Error('HTTP '+r.status);const result=await r.json();if(!result||!result.success){$('loginError').textContent='Password সঠিক নয়। আবার চেষ্টা করুন।';return;}adminPassword=p;$('loginView').classList.add('hidden');$('dashboardView').classList.remove('hidden');$('refreshBtn').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await loadData();}catch(err){$('loginError').textContent='সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।';console.error(err);}finally{b.disabled=false;b.textContent='নিরাপদে প্রবেশ করুন';}});
 $('refreshBtn').addEventListener('click',loadData);
 $('logoutBtn').addEventListener('click',()=>{$('password').value='';adminPassword='';$('dashboardView').classList.add('hidden');$('loginView').classList.remove('hidden');$('refreshBtn').classList.add('hidden');$('logoutBtn').classList.add('hidden');});
 $('memberSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase();document.querySelectorAll('#memberRows tr[data-member]').forEach(row=>{row.hidden=!row.textContent.toLocaleLowerCase().includes(q);});});
@@ -278,9 +276,13 @@ function legacyCfaReceiptNumber(target,t){
  const suffix=(h>>>0).toString(16).toUpperCase().padStart(8,'0');
  return 'CFA-'+(target==='sec-payment'?'PROPERTY':'MEMBER')+'-'+dateStamp+'-'+timeStamp+'-'+suffix;
 }
-function isNewCfaReceiptNumber(value,target){
- const expected=target==='sec-payment'?'PROPERTY':'MEMBER';
- return new RegExp('^CFA-'+expected+'-\\d{8}-\\d{6}-[A-F0-9]{8}$').test(String(value||''));
+function propertyReceiptNumber(index,transaction){
+ const x=transaction||(dashboardState&&dashboardState.payments.slice().sort((a,b)=>(parseDate(a.date)?.getTime()??Number.MAX_SAFE_INTEGER)-(parseDate(b.date)?.getTime()??Number.MAX_SAFE_INTEGER))[index]);
+ return x&&x.receiptNo?x.receiptNo:legacyCfaReceiptNumber('sec-payment',x);
+}
+function memberReceiptNumber(t,m,rows=[]){
+ if(t&&t.receiptNo)return t.receiptNo;
+ return legacyCfaReceiptNumber(m.key,t);
 }
 async function copyReceiptNumber(receiptNo){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(receiptNo);}else{const el=document.createElement('textarea');el.value=receiptNo;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('Clipboard unavailable');}alert('Receipt Number copied: '+receiptNo);}catch(err){console.error('CFA receipt copy failed',err);alert('Receipt Number কপি করা যায়নি। Browser clipboard permission পরীক্ষা করুন।');}}
 function renderExpenseManager(){
@@ -489,34 +491,6 @@ $('loginView').classList.add('hidden');$('dashboardView').classList.remove('hidd
 const demoRows=[{target:'awal',amount:15000,date:'2026-12-02',ref:'DEMO-001',bankFrom:'Demo Bank A',bankTo:'Demo Account'},{target:'arif',amount:12000,date:'2026-12-03',ref:'DEMO-002',bankFrom:'Demo Bank B',bankTo:'Demo Account'},{target:'babor',amount:25000,date:'2026-12-04',ref:'DEMO-003',bankFrom:'Demo Bank C',bankTo:'Demo Account'},{target:'jasim',amount:10000,date:'2026-11-25',ref:'DEMO-004',bankFrom:'Demo Bank A',bankTo:'Demo Account'},{target:'saiem',amount:8000,date:'2026-12-01',ref:'DEMO-005',bankFrom:'Demo Bank B',bankTo:'Demo Account'},{target:'sec-payment',amount:45000,date:'2026-11-20',ref:'DEMO-PROP-01',senderBank:'Demo Bank A',receiverBank:'Demo Property Account'}];
 render(demoRows);$('lastUpdated').textContent='DEMO PREVIEW · নমুনা ডাটা';$('transactionCount').textContent='শুধু নমুনা Transaction';
 }
-})();
-</script>
-<script>
-(function(){
-'use strict';
-const form=document.getElementById('loginForm');
-if(!form)return;
-form.addEventListener('submit',async function(event){
- event.preventDefault();
- const password=document.getElementById('password'),button=document.getElementById('loginBtn');
- const error=document.getElementById('loginError'),login=document.getElementById('loginView'),dashboard=document.getElementById('dashboardView');
- if(!password||!button||!error||!login||!dashboard)return;
- const value=password.value;
- if(!value.trim()){error.textContent='Admin Password লিখুন।';password.focus();return;}
- button.disabled=true;button.textContent='যাচাই হচ্ছে…';error.textContent='';
- try{
-  const response=await fetch('https://script.google.com/macros/s/AKfycbwJTtTE3XYTGjw5nADnZDbPumt2DKuVLGx4BzWB5_yOSZPfMVb9m7GyINiBeRYaAwQ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verify_admin',password:value})});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const result=await response.json();
-  if(!result||result.success!==true){error.textContent='Password সঠিক নয়। আবার চেষ্টা করুন।';return;}
-  window.cfaAdminSessionPassword=value;if(typeof window.cfaSetAdminPassword==='function')window.cfaSetAdminPassword(value);password.value='';
-  login.classList.add('hidden');dashboard.classList.remove('hidden');
-  document.getElementById('refreshBtn').classList.remove('hidden');
-  document.getElementById('logoutBtn').classList.remove('hidden');
-  document.getElementById('refreshBtn').click();
- }catch(ex){console.error('CFA admin login failed:',ex);error.textContent='সংযোগ বা API সমস্যার কারণে Login যাচাই করা যায়নি। আবার চেষ্টা করুন।';}
- finally{button.disabled=false;button.textContent='নিরাপদে প্রবেশ করুন';}
-});
 })();
 </script>
 <script>(function(){const nav=document.getElementById('cfaAdminSectionNav');if(!nav)return;const targets={overview:()=>document.querySelector('#dashboardView .welcome'),members:()=>document.getElementById('memberRows')?.closest('section'),monthly:()=>document.getElementById('monthPicker')?.closest('section'),property:()=>document.getElementById('propertyTrackerPanel'),bank:()=>document.getElementById('bankActivityPanel'),forecast:()=>document.getElementById('forecastAndChecks'),receipts:()=>document.getElementById('memberReceiptArchive'),transactions:()=>document.getElementById('transactionRows')?.closest('section'),finance:()=>document.getElementById('expenseManager')};nav.addEventListener('click',function(e){const b=e.target.closest('[data-admin-target]');if(!b)return;const target=targets[b.getAttribute('data-admin-target')];const el=target&&target();if(!el)return;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));el.scrollIntoView({behavior:'smooth',block:'start'});});})();</script></body>
