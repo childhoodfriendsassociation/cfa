@@ -606,9 +606,9 @@ if(!item||typeof item!=="object")return;
 let target=sanitizeInput(item.target),amt=Number(String(item.amount||"").trim().replace(/,/g,""));
 if(!Number.isFinite(amt))return;
 if(target==="sec-payment"){
-db.payments.push({date:sanitizeInput(item.date),ref:sanitizeInput(item.ref),senderBank:sanitizeInput(item.senderBank||item.bankFrom),receiverBank:sanitizeInput(item.receiverBank||item.bankTo),reasonTitle:sanitizeInput(item.reasonTitle||item.month),amount:amt});
+db.payments.push({date:sanitizeInput(item.date),ref:sanitizeInput(item.ref),receiptNo:sanitizeInput(item.sender||item.receiptNo),senderBank:sanitizeInput(item.senderBank||item.bankFrom),receiverBank:sanitizeInput(item.receiverBank||item.bankTo),reasonTitle:sanitizeInput(item.reasonTitle||item.month),amount:amt});
 }else if(memberKeys.includes(target)){
-db.transactions[target].push({date:sanitizeInput(item.date),ref:sanitizeInput(item.ref),bankFrom:sanitizeInput(item.bankFrom),bankTo:sanitizeInput(item.bankTo),month:sanitizeInput(item.month),year:sanitizeInput(item.year),amount:amt});
+db.transactions[target].push({date:sanitizeInput(item.date),ref:sanitizeInput(item.ref),receiptNo:sanitizeInput(item.sender||item.receiptNo),bankFrom:sanitizeInput(item.bankFrom),bankTo:sanitizeInput(item.bankTo),month:sanitizeInput(item.month),year:sanitizeInput(item.year),amount:amt});
 }
 });
 try{ localStorage.setItem("cfa_db_cache", JSON.stringify(data)); }catch(e){}
@@ -643,6 +643,13 @@ return false;
 });
 }
 
+function generateCfaReceiptNo(target,dateValue,at=new Date()){
+ const dateStamp=String(dateValue||'').replace(/[^0-9]/g,'').slice(0,8)||at.getFullYear()+String(at.getMonth()+1).padStart(2,'0')+String(at.getDate()).padStart(2,'0');
+ const timeStamp=String(at.getHours()).padStart(2,'0')+String(at.getMinutes()).padStart(2,'0')+String(at.getSeconds()).padStart(2,'0');
+ const bytes=new Uint8Array(4);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+ const suffix=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ return `CFA-${target==='sec-payment'?'PROPERTY':'MEMBER'}-${dateStamp}-${timeStamp}-${suffix}`;
+}
 function submitNewTransaction(){
 if(!isAdminMode||!globalAdminToken){alert(currentLang==='bn'?"অনুগ্রহ করে আবার এডমিন লগইন করুন।":"Please sign in as admin again.");return;}
 const target=document.getElementById("targetMemberSelect").value;
@@ -661,8 +668,9 @@ if(!Number.isFinite(amtNum)||amtNum<=0||amtNum>100000000000||!/^\d+(\.\d{1,2})?$
 const amt=fromCents(toCents(amtNum));
 const now=new Date(),time=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:userDetectedTimezone||undefined});
 const parts=rD.split("-");const dateStr=`${parts[2]}/${parts[1]}/${parts[0]} ${time}`;
+const receiptNo=generateCfaReceiptNo(target,rD,now);
 setSavingState(true);showLoading(true);
-fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save_transaction",adminPassword:globalAdminToken,target,date:dateStr,ref,amount:amt,bankFrom:bF,bankTo:bT,month:m,year:y})})
+fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save_transaction",adminPassword:globalAdminToken,target,date:dateStr,ref,amount:amt,bankFrom:bF,bankTo:bT,month:m,year:y,receiptNo})})
 .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
 .then(res=>{
 if(!res||!res.success)throw new Error((res&&res.message)||"Save rejected");
