@@ -2,19 +2,19 @@
   "schema_version": 2,
   "currency": "BDT",
   "source": "CFA public homepage read-only API",
-  "last_sync_utc": "2026-12-10T06:50:06Z",
-  "last_sync_dubai": "2026-12-10T10:50:06+04:00",
+  "last_sync_utc": "2026-12-11T00:05:00Z",
+  "last_sync_dubai": "2026-12-11T04:05:00+04:00",
   "freshness_max_age_minutes": 120,
-  "source_record_count": 182,
-  "transaction_rows_processed": 182,
+  "source_record_count": 184,
+  "transaction_rows_processed": 184,
   "member_count": 9,
   "shares_total": 12,
   "land_price_bdt": "9100000.00",
   "member_target_total_bdt": "9099999.99",
-  "member_deposited_total_bdt": "6366990.22",
-  "member_remaining_due_total_bdt": "2733009.77",
+  "member_deposited_total_bdt": "6412740.22",
+  "member_remaining_due_total_bdt": "2687259.77",
   "property_paid_total_bdt": "6319333.33",
-  "fund_balance_bdt": "47656.89",
+  "fund_balance_bdt": "93406.89",
   "members": {
     "awal": {
       "name": "আবদুল আউয়াল",
@@ -102,8 +102,8 @@
       "name": "বাবর পাটোয়ারী",
       "shares": 2,
       "target_bdt": "1516666.67",
-      "lifetime_deposited_bdt": "1096638.27",
-      "remaining_due_bdt": "420028.40",
+      "lifetime_deposited_bdt": "1127388.27",
+      "remaining_due_bdt": "389278.40",
       "monthly": {
         "2026-03": {
           "deposited_bdt": "100000.00",
@@ -128,6 +128,10 @@
         "2026-11": {
           "deposited_bdt": "30750.00",
           "transaction_count": 2
+        },
+        "2026-12": {
+          "deposited_bdt": "30750.00",
+          "transaction_count": 1
         }
       }
     },
@@ -210,8 +214,8 @@
       "name": "মোঃ সায়েম",
       "shares": 1,
       "target_bdt": "758333.33",
-      "lifetime_deposited_bdt": "803333.33",
-      "remaining_due_bdt": "-45000.00",
+      "lifetime_deposited_bdt": "818333.33",
+      "remaining_due_bdt": "-60000.00",
       "monthly": {
         "2026-07": {
           "deposited_bdt": "758333.33",
@@ -226,6 +230,10 @@
           "transaction_count": 1
         },
         "2026-11": {
+          "deposited_bdt": "15000.00",
+          "transaction_count": 1
+        },
+        "2026-12": {
           "deposited_bdt": "15000.00",
           "transaction_count": 1
         }
@@ -332,8 +340,8 @@
       "property_payment_count": 1
     },
     "2026-12": {
-      "member_deposits_bdt": "45754.39",
-      "member_transaction_count": 3,
+      "member_deposits_bdt": "91504.39",
+      "member_transaction_count": 5,
       "property_payments_bdt": "0.00",
       "property_payment_count": 0
     }
