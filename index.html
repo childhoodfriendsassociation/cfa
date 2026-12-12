@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <meta name="theme-color" content="#0f1238">
+<link rel="manifest" href="./manifest.json">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Open Graph / Messenger Preview Meta Tags -->
@@ -976,5 +977,14 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 
 <nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Home Page Sections"><button type="button" data-home-target="home" class="active">⌂ Home</button><button type="button" data-home-target="sec-directory">☷ Directory</button><button type="button" data-home-target="sec-awal">Abdul Awal</button><button type="button" data-home-target="sec-arif">Arif</button><button type="button" data-home-target="sec-babor">Babor</button><button type="button" data-home-target="sec-babul">Babul</button><button type="button" data-home-target="sec-jasim">Jasim</button><button type="button" data-home-target="sec-main">Main</button><button type="button" data-home-target="sec-saiem">Saiem</button><button type="button" data-home-target="sec-selim">Selim</button><button type="button" data-home-target="sec-sanawer">Sanawer</button><button type="button" data-home-target="sec-payment">🏡 Property</button></nav>
 <script>(function(){const nav=document.getElementById('cfaHomeSectionNav');if(!nav)return;nav.addEventListener('click',function(e){const b=e.target.closest('[data-home-target]');if(!b)return;const target=b.getAttribute('data-home-target');if(target==='home')showHomepage();else openMemberPage(target);nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});})();</script>
+<script>
+// CFA PWA registration. Existing website scripts and live data integrations are unchanged.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(function (error) { console.warn("CFA PWA registration failed:", error); });
+  });
+}
+</script>
 </body>
 </html>
