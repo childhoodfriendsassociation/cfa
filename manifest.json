@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "বন্ধুত্বের স্মারক সমিতি",
+  "short_name": "CFA",
+  "description": "Childhood Friends Association Official Website",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6efdf",
+  "theme_color": "#0f1238",
+  "icons": [
+    {
+      "src": "./cfa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

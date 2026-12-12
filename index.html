@@ -151,6 +151,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!impor
 body{padding-bottom:88px}
 @media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
+
+<link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <div id="loadingOverlay"><div id="loadingContent"><span id="loadingTxt">ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span><br><button id="retryBtn" onclick="fetchFromGoogleSheet()" style="display:none;margin-top:12px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">পুনরায় চেষ্টা করুন (Retry)</button></div></div>
@@ -757,5 +759,15 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 <nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Home Page Sections">
 <button type="button" data-home-target="sec-welcome" class="active" onclick="showHomepage()">⌂ Home</button><button type="button" data-home-target="sec-directory" onclick="openMemberPage('sec-directory')">☷ Directory</button><button type="button" data-home-target="sec-awal" onclick="openMemberPage('sec-awal')">Awal</button><button type="button" data-home-target="sec-arif" onclick="openMemberPage('sec-arif')">Arif</button><button type="button" data-home-target="sec-babor" onclick="openMemberPage('sec-babor')">Babor</button><button type="button" data-home-target="sec-babul" onclick="openMemberPage('sec-babul')">Babul</button><button type="button" data-home-target="sec-jasim" onclick="openMemberPage('sec-jasim')">Jasim</button><button type="button" data-home-target="sec-main" onclick="openMemberPage('sec-main')">Main</button><button type="button" data-home-target="sec-saiem" onclick="openMemberPage('sec-saiem')">Saiem</button><button type="button" data-home-target="sec-selim" onclick="openMemberPage('sec-selim')">Selim</button><button type="button" data-home-target="sec-sanawer" onclick="openMemberPage('sec-sanawer')">Sanawer</button><button type="button" data-home-target="sec-payment" onclick="openMemberPage('sec-payment')">Property</button>
 </nav><script>function setHomeBottomActive(id){document.querySelectorAll('#cfaHomeSectionNav [data-home-target]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-home-target')===id));}</script>
+
+<script>
+// CFA PWA: additive install support; existing site logic and Google Sheets integration remain untouched.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(function (error) { console.warn("CFA offline support could not be registered:", error); });
+  });
+}
+</script>
 </body>
 </html>
