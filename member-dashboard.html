@@ -10,8 +10,13 @@
 @media print{@page{size:A4 portrait;margin:14mm}body{background:#fff!important} .cfa-print-header{display:flex!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;height:auto!important;margin:0 0 14px!important;justify-content:center;z-index:auto}.topbar,.intro,.notice,.portal-tabs,.members,.tools,.footer,#refreshBtn{display:none!important}.wrap{margin:0;padding:0}#statement.hidden,#propertyPanel.hidden{display:none!important}.panel{box-shadow:none;border:0;padding:0}.stats{grid-template-columns:repeat(4,1fr)}.table-wrap{overflow:visible}table{white-space:normal;font-size:10pt}th{background:#eee!important;color:#111!important}.profile h2{color:#111}}
 
 .cfa-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;gap:6px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#171b4d,#0f1238);border-top:2px solid #d4a73a;box-shadow:0 -5px 18px rgba(15,18,56,.24);scrollbar-width:thin}
-.cfa-bottom-nav button{flex:0 0 auto;min-width:76px;border:1px solid #d4a73a66;border-radius:10px;background:transparent;color:#f1d98f;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.cfa-bottom-nav button.active,.cfa-bottom-nav button:focus-visible{background:#d4a73a33;border-color:#d4a73a;color:#fff;outline:none}
+.cfa-bottom-nav button,.cfa-bottom-nav a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #d4a73a66;border-radius:10px;background:transparent;color:#f1d98f;padding:9px 10px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;text-decoration:none}
+.cfa-bottom-nav button:focus-visible,.cfa-bottom-nav a:focus-visible,.cfa-bottom-nav button:hover,.cfa-bottom-nav a:hover{background:#d4a73a33;border-color:#d4a73a;color:#fff;outline:none}
+.cfa-member-dropdown{position:relative;flex:1 1 0;min-width:0}
+.cfa-member-dropdown>button{width:100%}
+.cfa-member-dropdown-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(260px,calc(100vw - 24px));max-height:min(65vh,440px);overflow:auto;padding:7px;background:#10143f;border:1px solid #d4a73a;border-radius:12px;box-shadow:0 8px 24px #0f123866;display:grid;gap:5px}
+.cfa-member-dropdown-menu[hidden]{display:none}
+.cfa-member-dropdown-menu button{width:100%;justify-content:flex-start;flex:none;text-align:left;border-radius:8px;padding:9px 11px;font-size:13px}
 body{padding-bottom:88px}@media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
 <style id="cfa-responsive-polish">
@@ -100,7 +105,23 @@ table{min-width:max-content}
 </section>
 <section class="panel hidden" id="statement"><div class="panel-head"><div class="profile"><img id="profilePhoto" alt=""><div><h2 id="memberName">সদস্যের হিসাব</h2><p id="memberSub"></p></div></div><div class="tools"><label class="muted" for="monthFilter">মাস</label><select id="monthFilter"><option value="all">সব মাস</option></select><button class="soft" id="printBtn" type="button">Print / Save PDF</button><button class="soft" id="closeBtn" type="button">বন্ধ করুন</button></div></div>
 <div class="stats"><div class="stat"><span>মোট জমা · Total Paid</span><strong id="paid">—</strong></div><div class="stat"><span>নির্ধারিত মূল্য · Target</span><strong id="target">—</strong></div><div class="stat"><span>বকেয়া · Remaining Due</span><strong id="due">—</strong></div><div class="stat"><span>অগ্রগতি · Progress</span><strong id="progress">—</strong></div></div><div class="bar"><span id="progressBar" style="width:0%"></span></div><div class="muted" id="summary"></div><h3 style="color:var(--navy)">লেনদেনের বিবরণ · Transaction History</h3><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>Reference</th><th>জমা (BDT)</th></tr></thead><tbody id="history"><tr><td colspan="3">সদস্য নির্বাচন করুন</td></tr></tbody></table></div><div class="notice">এই Statement বিদ্যমান CFA Google Sheets API থেকে পাওয়া Transaction History-এর ভিত্তিতে তৈরি। API-তে না থাকা লেনদেন এখানে দেখানো সম্ভব নয়।</div></section>
-<div class="footer">© 2026 Childhood Friends Association · Member Statement Portal · Read-only</div><nav class="cfa-bottom-nav" id="cfaMemberSectionNav" aria-label="Member Dashboard Sections"><button type="button" data-member-target="members" class="active">👥 Members</button><button type="button" data-member-target="property">🏡 Property</button><button type="button" data-member-target="account">▤ My Account</button><button type="button" data-member-target="transactions">⇄ Transactions</button></nav></main>
+<div class="footer">© 2026 Childhood Friends Association · Member Statement Portal · Read-only</div><nav class="cfa-bottom-nav" id="cfaMemberSectionNav" aria-label="Member Dashboard Navigation">
+<a class="cfa-nav-home" href="./index.html">🏡 Home</a>
+<div class="cfa-member-dropdown">
+<button type="button" id="cfaMemberDropdownToggle" aria-expanded="false" aria-controls="cfaMemberDropdownMenu">👥 Member <span aria-hidden="true">▾</span></button>
+<div class="cfa-member-dropdown-menu" id="cfaMemberDropdownMenu" hidden>
+<button type="button" data-member="awal">আবদুল আউয়াল</button>
+<button type="button" data-member="arif">আরিফ হোসেন</button>
+<button type="button" data-member="babor">বাবর পাটোয়ারী</button>
+<button type="button" data-member="babul">বাবুল হোসেন</button>
+<button type="button" data-member="jasim">জসিম উদ্দিন</button>
+<button type="button" data-member="main">মঈন উদ্দিন</button>
+<button type="button" data-member="saiem">মোঃ সায়েম</button>
+<button type="button" data-member="selim">সেলিম পাটোয়ারী</button>
+<button type="button" data-member="sanawer">সানোয়ার কাদের</button>
+</div></div>
+<button type="button" data-member-target="property">🏘️ Property</button>
+</nav></main>
 <script>
 (function(){
 'use strict';
@@ -126,4 +147,4 @@ $('closeBtn').addEventListener('click',()=>{$('statement').classList.add('hidden
 $('printBtn').addEventListener('click',()=>{if(!activeKey)return;const m=members.find(x=>x.key===activeKey);const oldTitle=document.title;document.title='CFA-STATEMENT-'+(m?m.en.replace(/[^A-Za-z0-9]+/g,'-'):'Member');window.print();setTimeout(()=>{document.title=oldTitle;},1000);});
 loadData();
 })();
-</script><script>(function(){const nav=document.getElementById('cfaMemberSectionNav');if(!nav)return;nav.addEventListener('click',function(e){const b=e.target.closest('[data-member-target]');if(!b)return;const target=b.getAttribute('data-member-target');if(target==='members')document.getElementById('membersTab').click();else if(target==='property')document.getElementById('propertyTab').click();else if(target==='account'){const el=document.getElementById('statement');if(!el.classList.contains('hidden'))el.scrollIntoView({behavior:'smooth',block:'start'});else document.getElementById('memberCards').scrollIntoView({behavior:'smooth',block:'start'});}else if(target==='transactions'){const el=document.getElementById('history');(el.closest('.table-wrap')||el).scrollIntoView({behavior:'smooth',block:'center'});}nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});})();</script></body></html>
+</script><script>(function(){const nav=document.getElementById('cfaMemberSectionNav');if(!nav)return;const toggle=document.getElementById('cfaMemberDropdownToggle');const menu=document.getElementById('cfaMemberDropdownMenu');toggle.addEventListener('click',function(){const opening=menu.hidden;menu.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));});nav.addEventListener('click',function(e){const member=e.target.closest('[data-member]');if(member){loadStatement(member.getAttribute('data-member'),'all');menu.hidden=true;toggle.setAttribute('aria-expanded','false');return;}const b=e.target.closest('[data-member-target]');if(!b)return;if(b.getAttribute('data-member-target')==='property')document.getElementById('propertyTab').click();menu.hidden=true;toggle.setAttribute('aria-expanded','false');});document.addEventListener('click',function(e){if(!nav.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});})();</script></body></html>
