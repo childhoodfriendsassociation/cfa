@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--txt);padding:62px 0 20px;overflow-x:hidden
 body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,122,.07) 1px,transparent 1.4px);background-attachment:scroll}
 .navbar{position:fixed;top:0;left:0;right:0;height:55px;background:linear-gradient(180deg,#232880,#10143f);display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .navbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px}
-.top-widgets-bar{position:fixed;top:0;left:0;right:0;height:56px;margin:0;padding:0 8px;background:linear-gradient(180deg,#0f1238,#171b4d);border-bottom:1px solid rgba(212,167,58,.4);display:flex;align-items:center;justify-content:center;z-index:999}
+.top-widgets-bar{position:relative;top:auto;left:auto;right:auto;width:100%;height:auto;margin:0 auto 16px;padding:0;background:transparent;border:0;display:flex;align-items:center;justify-content:center;z-index:1}
 .top-widgets-inner{display:flex;gap:8px;width:100%;max-width:900px;justify-content:space-between}
 .nav-menu{display:flex;align-items:center;justify-content:space-around;width:100%;max-width:700px;list-style:none;gap:2px}
 .nav-btn{background:0 0;border:none;color:var(--goldl);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap}
@@ -55,7 +55,7 @@ body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,1
 .container{width:100%;max-width:900px;margin:0 auto;background:var(--card);padding:0 0 16px;border-radius:0 0 18px 18px;box-shadow:0 18px 50px rgba(15,18,56,.28);overflow:hidden}
 .container>*:not(header){margin-left:14px;margin-right:14px}
 .container>.section-block:not(.active){display:none}
-header{background-color:#12163f;background-image:var(--lattice),radial-gradient(120% 100% at 50% 0%,#2a3092 0%,#1b1f5e 50%,#0d1033 100%);border-radius:0 0 50% 50%/0 0 34px 34px;padding:26px 16px 44px;margin:0 0 26px;position:relative;text-align:center}
+header{background-color:#12163f;background-image:var(--lattice),radial-gradient(120% 100% at 50% 0%,#2a3092 0%,#1b1f5e 50%,#0d1033 100%);border-radius:0 0 50% 50%/0 0 34px 34px;padding:14px 16px 44px;margin:0 0 26px;position:relative;text-align:center}
 header::before{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:130px;height:36px;background:var(--mehrab) center bottom/100% 100% no-repeat}
 header::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 header h1{font-family:var(--serif);font-size:15px;color:var(--goldl);margin-bottom:6px}
@@ -146,7 +146,7 @@ footer p{font-family:var(--serif)}
 footer::after{content:"";display:block;height:20px;width:min(220px,70%);margin:12px auto 0;background:var(--orn) center/contain no-repeat}
 .cfa-print-header{display:none;align-items:center;justify-content:center;gap:12px;text-align:left;color:#171b50}.cfa-print-header img{width:54px;height:54px;object-fit:contain;border:2px solid #d4a73a;border-radius:50%;padding:2px;background:#fff}.cfa-print-header strong{display:block;font:800 17px 'Noto Serif Bengali',serif}.cfa-print-header span{display:block;font:600 12px 'Anek Bangla',sans-serif}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,167,58,.35)}
-@media(max-width:600px){.nav-menu{max-width:100%;overflow-x:auto;justify-content:flex-start;padding:0 6px;scrollbar-width:thin}.portal-nav-link{flex-shrink:0}body{padding-top:112px}header h2{font-size:24px}header h1{font-size:13px}.association-logo{width:86px;height:86px}.glass-marquee-track{font-size:13px}.nav-btn{font-size:11.5px;padding:4px 5px}th,td{padding:5px 6px;font-size:12px}}
+@media(max-width:600px){.nav-menu{max-width:100%;overflow-x:auto;justify-content:flex-start;padding:0 6px;scrollbar-width:thin}.portal-nav-link{flex-shrink:0}body{padding-top:62px}header h2{font-size:24px}header h1{font-size:13px}.association-logo{width:86px;height:86px}.glass-marquee-track{font-size:13px}.nav-btn{font-size:11.5px;padding:4px 5px}th,td{padding:5px 6px;font-size:12px}}
 @media print{@page{margin:14mm 12mm 14mm}body{padding:0!important;-webkit-print-color-adjust:exact!important} .cfa-print-header{display:flex!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;height:auto!important;margin:0 0 14px!important;justify-content:center;z-index:auto}.container>header{display:none!important}.navbar,.top-widgets-bar,.modal-overlay,.admin-entry-panel,.complaint-box,footer,#loadingOverlay{display:none!important}.container{box-shadow:none!important;max-width:100%!important}.section-block{display:none!important}.section-block.active{display:block!important}}
 /* CFA directory contact visibility and mobile layout fix */
 #sec-directory .member-cards-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
@@ -171,7 +171,7 @@ body{padding-bottom:88px}@media print{.cfa-bottom-nav,.cfa-bottom-menu-panel{dis
 
 <style id="cfa-responsive-polish">
 /* CFA responsive layout polish — preserves existing components and scripts */
-html{width:100%;overflow-x:hidden;scroll-padding-top:125px}
+html{width:100%;overflow-x:hidden;scroll-padding-top:65px}
 body{width:100%;min-width:0;overflow-x:hidden}
 .container{width:min(100% - 32px,1180px);max-width:1180px}
 .container>*{min-width:0}
@@ -200,7 +200,7 @@ button,a,input,select,textarea{max-width:100%}
  .member-contact-links{gap:6px}
  .member-contact-link{font-size:12px}
  .nav-btn{min-height:38px;font-size:12px;padding:6px 9px}
- .top-widgets-bar{top:54px;height:54px;padding:7px 8px 0}
+ .top-widgets-bar{margin:0 auto 12px;padding:0}
  .top-widgets-inner{gap:6px;max-width:none}
  .live-widget-card{min-width:0;height:40px;padding:3px 5px}
  .live-widget-card .widget-label{font-size:8px}
@@ -223,7 +223,7 @@ button,a,input,select,textarea{max-width:100%}
  .section-title{font-size:17px}
 }
 @media(max-width:480px){
- body{padding-top:108px}
+ body{padding-top:62px}
  .container>*:not(header){margin-left:9px;margin-right:9px}
  .member-cards-grid{grid-template-columns:1fr}
  .member-card{min-height:74px}
@@ -272,12 +272,7 @@ button,a,input,select,textarea{max-width:100%}
 
 
 
-<div class="top-widgets-bar"><div class="top-widgets-inner">
-<div class="live-widget-card"><span class="widget-label" id="lblLocTitle">📍 LOCATION</span><span class="widget-value" id="userLocation">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblTimeTitle">⏰ LIVE TIME</span><span class="widget-value" id="liveClock">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblDateTitle">📅 DATE</span><span class="widget-value" id="liveDate">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblWeatherTitle">🌤 WEATHER</span><span class="widget-value" id="userWeather">লোড হচ্ছে...</span></div>
-</div></div>
+
 
 <div class="modal-overlay" id="adminModal"><div class="passcode-box">
 <h3 id="lblAdminModalTitle" style="color:var(--p);margin-bottom:12px;font-size:17px">এডমিন লগইন</h3>
@@ -289,6 +284,12 @@ button,a,input,select,textarea{max-width:100%}
 <div class="container">
 <div class="cfa-print-header"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo"><div><strong>বন্ধুত্বের স্মারক সমিতি</strong><span>স্থাপিত ২০২৬</span></div></div>
 <header>
+<div class="top-widgets-bar"><div class="top-widgets-inner">
+<div class="live-widget-card"><span class="widget-label" id="lblLocTitle">📍 LOCATION</span><span class="widget-value" id="userLocation">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblTimeTitle">⏰ LIVE TIME</span><span class="widget-value" id="liveClock">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblDateTitle">📅 DATE</span><span class="widget-value" id="liveDate">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblWeatherTitle">🌤 WEATHER</span><span class="widget-value" id="userWeather">লোড হচ্ছে...</span></div>
+</div></div>
 <h1 id="hdrBismillah">পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি</h1>
 <div class="header-title-container"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" class="association-logo"><h2 id="hdrTitle">বন্ধুত্বের স্মারক সমিতি</h2></div>
 <h4 id="hdrEst">স্থাপিত: ২০২৬</h4>
