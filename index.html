@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--txt);padding:62px 0 20px;overflow-x:hidden
 body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,122,.07) 1px,transparent 1.4px);background-attachment:scroll}
 .navbar{position:fixed;top:0;left:0;right:0;height:55px;background:linear-gradient(180deg,#232880,#10143f);display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .navbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px}
-.top-widgets-bar{position:fixed;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,#0f1238,#171b4d);border-bottom:1px solid rgba(212,167,58,.4);display:flex;align-items:center;justify-content:center;padding:10px 8px 0;z-index:999}
+.top-widgets-bar{position:fixed;top:0;left:0;right:0;height:56px;margin:0;padding:0 8px;background:linear-gradient(180deg,#0f1238,#171b4d);border-bottom:1px solid rgba(212,167,58,.4);display:flex;align-items:center;justify-content:center;z-index:999}
 .top-widgets-inner{display:flex;gap:8px;width:100%;max-width:900px;justify-content:space-between}
 .nav-menu{display:flex;align-items:center;justify-content:space-around;width:100%;max-width:700px;list-style:none;gap:2px}
 .nav-btn{background:0 0;border:none;color:var(--goldl);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap}
@@ -890,24 +890,26 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 (function(){
   var overlay=document.getElementById('cfaAdminOverlay');
   var frame=document.getElementById('cfaAdminFrame');
-  function openAdmin(e){
+  if(!overlay||!frame)return;
+  window.openCfaAdmin=function(e){
     if(e)e.preventDefault();
-    if(!frame.getAttribute('src')) frame.src='admin-dashboard.html';
+    if(!frame.getAttribute('src')) frame.src=new URL('admin-dashboard.html',document.baseURI).href;
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
     history.replaceState(null,'',location.pathname+location.search+'#admin');
-  }
+  };
   window.closeCfaAdmin=function(){
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden','true');
     document.body.style.overflow='';
     history.replaceState(null,'',location.pathname+location.search);
   };
-  var link=document.getElementById('openCfaAdmin');
-  if(link)link.addEventListener('click',openAdmin);
+  document.addEventListener('click',function(e){
+    var link=e.target.closest('#openCfaAdmin');
+    if(link)window.openCfaAdmin(e);
+  });
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-open'))window.closeCfaAdmin();});
-  // Never auto-open the Admin Dashboard on page load or refresh.
   // Admin opens only after an explicit click on the Admin navigation link.
 })();
 </script>
