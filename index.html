@@ -35,8 +35,9 @@ body{background:var(--bg);color:var(--txt);padding:62px 0 20px;overflow-x:hidden
 body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,122,.07) 1px,transparent 1.4px);background-attachment:scroll}
 .navbar{position:fixed;top:0;left:0;right:0;height:55px;background:linear-gradient(180deg,#232880,#10143f);display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .navbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px}
-.top-widgets-bar{position:relative;top:auto;left:auto;right:auto;width:100%;height:auto;margin:0 auto 16px;padding:0;background:transparent;border:0;display:flex;align-items:center;justify-content:center;z-index:1}
-.top-widgets-inner{display:flex;gap:8px;width:100%;max-width:900px;justify-content:space-between}
+.top-widgets-bar{position:fixed;top:0;left:0;right:0;width:100%;height:55px;margin:0;padding:0 8px;background:linear-gradient(180deg,#232880,#10143f);border:0;display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.top-widgets-bar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px;pointer-events:none}
+.top-widgets-inner{display:flex;gap:8px;width:100%;max-width:900px;justify-content:space-between;align-items:center}
 .nav-menu{display:flex;align-items:center;justify-content:space-around;width:100%;max-width:700px;list-style:none;gap:2px}
 .nav-btn{background:0 0;border:none;color:var(--goldl);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .nav-btn:hover{background:rgba(212,167,58,.2);color:#fff}
@@ -200,7 +201,7 @@ button,a,input,select,textarea{max-width:100%}
  .member-contact-links{gap:6px}
  .member-contact-link{font-size:12px}
  .nav-btn{min-height:38px;font-size:12px;padding:6px 9px}
- .top-widgets-bar{margin:0 auto 12px;padding:0}
+ .top-widgets-bar{height:54px;padding:0 6px}
  .top-widgets-inner{gap:6px;max-width:none}
  .live-widget-card{min-width:0;height:40px;padding:3px 5px}
  .live-widget-card .widget-label{font-size:8px}
@@ -268,6 +269,12 @@ button,a,input,select,textarea{max-width:100%}
 </head>
 <body>
 <div id="loadingOverlay"><div id="loadingContent"><span id="loadingTxt">ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span><br><button id="retryBtn" onclick="fetchFromGoogleSheet()" style="display:none;margin-top:12px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">পুনরায় চেষ্টা করুন (Retry)</button></div></div>
+<div class="top-widgets-bar"><div class="top-widgets-inner">
+<div class="live-widget-card"><span class="widget-label" id="lblLocTitle">📍 LOCATION</span><span class="widget-value" id="userLocation">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblTimeTitle">⏰ LIVE TIME</span><span class="widget-value" id="liveClock">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblDateTitle">📅 DATE</span><span class="widget-value" id="liveDate">লোড হচ্ছে...</span></div>
+<div class="live-widget-card"><span class="widget-label" id="lblWeatherTitle">🌤 WEATHER</span><span class="widget-value" id="userWeather">লোড হচ্ছে...</span></div>
+</div></div>
 <div id="dataStatusNotice" role="status" aria-live="polite" style="display:none;position:fixed;z-index:9998;top:118px;left:12px;right:12px;padding:9px 12px;border-radius:8px;background:#fff4d6;color:#704b00;border:1px solid #e5c46a;font-size:13px"></div>
 
 
@@ -284,12 +291,7 @@ button,a,input,select,textarea{max-width:100%}
 <div class="container">
 <div class="cfa-print-header"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo"><div><strong>বন্ধুত্বের স্মারক সমিতি</strong><span>স্থাপিত ২০২৬</span></div></div>
 <header>
-<div class="top-widgets-bar"><div class="top-widgets-inner">
-<div class="live-widget-card"><span class="widget-label" id="lblLocTitle">📍 LOCATION</span><span class="widget-value" id="userLocation">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblTimeTitle">⏰ LIVE TIME</span><span class="widget-value" id="liveClock">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblDateTitle">📅 DATE</span><span class="widget-value" id="liveDate">লোড হচ্ছে...</span></div>
-<div class="live-widget-card"><span class="widget-label" id="lblWeatherTitle">🌤 WEATHER</span><span class="widget-value" id="userWeather">লোড হচ্ছে...</span></div>
-</div></div>
+
 <h1 id="hdrBismillah">পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি</h1>
 <div class="header-title-container"><img src="https://lh3.googleusercontent.com/d/1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5" alt="CFA Logo" class="association-logo"><h2 id="hdrTitle">বন্ধুত্বের স্মারক সমিতি</h2></div>
 <h4 id="hdrEst">স্থাপিত: ২০২৬</h4>
