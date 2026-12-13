@@ -31,11 +31,11 @@ window.__cfaEarly=fetch("https://script.google.com/macros/s/AKfycbwJTtTE3XYTGjw5
 --serif:'Noto Serif Bengali','Anek Bangla',serif}
 body.dark-mode{--p:#e9c97a;--pd:#d4a73a;--acc:#e08a62;--bg:#0b0d26;--card:#161a45;--txt:#f4ecd8;--muted:#c4bb9f;--border:#2b3070;--thbg:#0f1238;--tht:#f1d98f;--ink:#e9c97a}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Anek Bangla','Inter',sans-serif;transition:background-color .3s,color .3s,border-color .3s}
-body{background:var(--bg);color:var(--txt);padding:118px 0 20px;overflow-x:hidden;background-image:var(--star),var(--star),radial-gradient(circle at 1px 1px,rgba(184,83,46,.13) 1px,transparent 1.4px);background-size:260px 260px,260px 260px,18px 18px;background-repeat:no-repeat,no-repeat,repeat;background-position:right -80px top 340px,left -100px bottom 80px,0 0;background-attachment:fixed,fixed,scroll}
+body{background:var(--bg);color:var(--txt);padding:62px 0 20px;overflow-x:hidden;background-image:var(--star),var(--star),radial-gradient(circle at 1px 1px,rgba(184,83,46,.13) 1px,transparent 1.4px);background-size:260px 260px,260px 260px,18px 18px;background-repeat:no-repeat,no-repeat,repeat;background-position:right -80px top 340px,left -100px bottom 80px,0 0;background-attachment:fixed,fixed,scroll}
 body.dark-mode{background-image:radial-gradient(circle at 1px 1px,rgba(233,201,122,.07) 1px,transparent 1.4px);background-attachment:scroll}
 .navbar{position:fixed;top:0;left:0;right:0;height:55px;background:linear-gradient(180deg,#232880,#10143f);display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .navbar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--stitch) repeat-x;background-size:28px 10px}
-.top-widgets-bar{position:fixed;top:55px;left:0;right:0;height:56px;background:linear-gradient(180deg,#0f1238,#171b4d);border-bottom:1px solid rgba(212,167,58,.4);display:flex;align-items:center;justify-content:center;padding:10px 8px 0;z-index:999}
+.top-widgets-bar{position:fixed;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,#0f1238,#171b4d);border-bottom:1px solid rgba(212,167,58,.4);display:flex;align-items:center;justify-content:center;padding:10px 8px 0;z-index:999}
 .top-widgets-inner{display:flex;gap:8px;width:100%;max-width:900px;justify-content:space-between}
 .nav-menu{display:flex;align-items:center;justify-content:space-around;width:100%;max-width:700px;list-style:none;gap:2px}
 .nav-btn{background:0 0;border:none;color:var(--goldl);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap}
@@ -159,10 +159,14 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)!impor
 #sec-directory .member-email-link strong{font-size:16px;font-weight:800;}
 @media(max-width:600px){#sec-directory .member-card{gap:9px;padding:14px 12px 18px;}#sec-directory .member-avatar{width:54px;height:54px;}#sec-directory .member-contact-link{font-size:12px;}#sec-directory .member-email-link{font-size:16px;}}
 
-.cfa-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;gap:6px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#171b4d,#0f1238);border-top:2px solid #d4a73a;box-shadow:0 -5px 18px rgba(15,18,56,.24);scrollbar-width:thin}
-.cfa-bottom-nav button{flex:0 0 auto;min-width:76px;border:1px solid #d4a73a66;border-radius:10px;background:transparent;color:#f1d98f;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.cfa-bottom-nav button.active,.cfa-bottom-nav button:focus-visible{background:#d4a73a33;border-color:#d4a73a;color:#fff;outline:none}
-body{padding-bottom:88px}@media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
+.cfa-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#171b4d,#0f1238);border-top:2px solid #d4a73a;box-shadow:0 -5px 18px rgba(15,18,56,.24)}
+.cfa-bottom-nav button,.cfa-bottom-link{min-width:0;min-height:42px;border:1px solid #d4a73a66;border-radius:10px;background:transparent;color:#f1d98f;padding:6px 3px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;line-height:1.2}
+.cfa-bottom-nav button.active,.cfa-bottom-nav button:focus-visible,.cfa-bottom-link:focus-visible{background:#d4a73a33;border-color:#d4a73a;color:#fff;outline:none}
+.cfa-bottom-menu-panel{position:fixed;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1201;display:flex;gap:6px;padding:8px;background:linear-gradient(180deg,#171b4d,#0f1238);border:1px solid #d4a73a;border-radius:13px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cfa-bottom-menu-panel[hidden]{display:none!important}
+.cfa-bottom-menu-panel button{border:1px solid #d4a73a88;border-radius:9px;background:transparent;color:#f1d98f;padding:9px 12px;font-size:12px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}
+.cfa-bottom-menu-panel button:focus-visible{outline:2px solid #f1d98f;outline-offset:2px}
+body{padding-bottom:88px}@media print{.cfa-bottom-nav,.cfa-bottom-menu-panel{display:none!important}body{padding-bottom:0!important}}
 </style>
 
 <style id="cfa-responsive-polish">
@@ -266,17 +270,7 @@ button,a,input,select,textarea{max-width:100%}
 <div id="loadingOverlay"><div id="loadingContent"><span id="loadingTxt">ডাটা প্রসেস হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span><br><button id="retryBtn" onclick="fetchFromGoogleSheet()" style="display:none;margin-top:12px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">পুনরায় চেষ্টা করুন (Retry)</button></div></div>
 <div id="dataStatusNotice" role="status" aria-live="polite" style="display:none;position:fixed;z-index:9998;top:118px;left:12px;right:12px;padding:9px 12px;border-radius:8px;background:#fff4d6;color:#704b00;border:1px solid #e5c46a;font-size:13px"></div>
 
-<nav class="navbar"><ul class="nav-menu">
-<li class="nav-item"><button class="nav-btn" onclick="showHomepage()">🏠 <span id="lblNavHome">হোম</span></button></li>
-<li class="nav-item" style="position:relative">
-<button class="nav-btn" id="membersMenuToggle" type="button" onclick="openMemberPage('sec-directory')" aria-label="Open member directory">👤 <span id="lblNavDirectory">প্রোফাইল</span></button>
-</li>
-<li class="nav-item"><a class="nav-btn portal-nav-link" href="./member-dashboard.html" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>সদস্য ড্যাশবোর্ড</span></a></li>
-<li class="nav-item"><a class="nav-btn portal-nav-link" href="#cfa-admin-dashboard" id="openCfaAdmin" aria-label="Admin Portal">🔐 <span>Admin</span></a></li>
-<li class="nav-item"><button class="nav-btn" onclick="window.print()">🖨️</button></li>
-<li class="nav-item"><button class="nav-btn" onclick="toggleDarkMode()">🌙</button></li>
-<li class="nav-item"><button class="nav-btn" id="langBtn" onclick="toggleLanguage()">EN</button></li>
-</ul></nav>
+
 
 <div class="top-widgets-bar"><div class="top-widgets-inner">
 <div class="live-widget-card"><span class="widget-label" id="lblLocTitle">📍 LOCATION</span><span class="widget-value" id="userLocation">লোড হচ্ছে...</span></div>
@@ -975,8 +969,43 @@ document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWid
 })();
 </script>
 
-<nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Home Page Sections"><button type="button" data-home-target="home" class="active">⌂ Home</button><button type="button" data-home-target="sec-directory">☷ Directory</button><button type="button" data-home-target="sec-awal">Abdul Awal</button><button type="button" data-home-target="sec-arif">Arif</button><button type="button" data-home-target="sec-babor">Babor</button><button type="button" data-home-target="sec-babul">Babul</button><button type="button" data-home-target="sec-jasim">Jasim</button><button type="button" data-home-target="sec-main">Main</button><button type="button" data-home-target="sec-saiem">Saiem</button><button type="button" data-home-target="sec-selim">Selim</button><button type="button" data-home-target="sec-sanawer">Sanawer</button><button type="button" data-home-target="sec-payment">🏡 Property</button></nav>
-<script>(function(){const nav=document.getElementById('cfaHomeSectionNav');if(!nav)return;nav.addEventListener('click',function(e){const b=e.target.closest('[data-home-target]');if(!b)return;const target=b.getAttribute('data-home-target');if(target==='home')showHomepage();else openMemberPage(target);nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});})();</script>
+<nav class="cfa-bottom-nav" id="cfaHomeSectionNav" aria-label="CFA Main Menu">
+<button type="button" data-main-action="home" class="active">⌂ <span>Home</span></button>
+<button type="button" data-main-action="profile">👤 <span>Profile</span></button>
+<a href="./member-dashboard.html" class="cfa-bottom-link" id="openMemberDashboard" aria-label="Member Dashboard">👥 <span>Member</span></a>
+<a href="#cfa-admin-dashboard" class="cfa-bottom-link" id="openCfaAdmin" aria-label="Admin Portal">🔐 <span>Admin</span></a>
+<button type="button" data-main-action="menu" id="cfaBottomMenuToggle" aria-expanded="false" aria-controls="cfaBottomMenuPanel">☰ <span>Menu</span></button>
+</nav>
+<div class="cfa-bottom-menu-panel" id="cfaBottomMenuPanel" hidden>
+<button type="button" data-menu-action="print">🖨️ <span>Print</span></button>
+<button type="button" data-menu-action="language" id="langBtn">🌐 <span>BN-EN</span></button>
+<button type="button" data-menu-action="theme">🌙 <span>Light-Night</span></button>
+</div>
+<script>
+(function(){
+ const nav=document.getElementById('cfaHomeSectionNav'),toggle=document.getElementById('cfaBottomMenuToggle'),panel=document.getElementById('cfaBottomMenuPanel');
+ if(!nav||!toggle||!panel)return;
+ function closeMenu(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
+ nav.addEventListener('click',function(e){
+  const b=e.target.closest('[data-main-action]');if(!b)return;
+  const action=b.getAttribute('data-main-action');
+  if(action==='home'){showHomepage();closeMenu();}
+  if(action==='profile'){openMemberPage('sec-directory');closeMenu();}
+  if(action==='menu'){const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));}
+  if(action!=='menu')nav.querySelectorAll('[data-main-action]').forEach(x=>x.classList.toggle('active',x===b));
+ });
+ panel.addEventListener('click',function(e){
+  const b=e.target.closest('[data-menu-action]');if(!b)return;
+  const action=b.getAttribute('data-menu-action');
+  if(action==='print')window.print();
+  if(action==='language')toggleLanguage();
+  if(action==='theme')toggleDarkMode();
+  closeMenu();
+ });
+ document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))closeMenu();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+})();
+</script>
 <script>
 // CFA PWA registration. Existing website scripts and live data integrations are unchanged.
 if ("serviceWorker" in navigator) {
