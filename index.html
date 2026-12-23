@@ -375,11 +375,47 @@ button,a,input,select,textarea{max-width:100%}
 
 
 <style id="cfa-friends-dua-style">
-.cfa-friends-dua-card{width:100%;margin:18px auto 12px;padding:18px 20px;text-align:center;background:linear-gradient(145deg,#fffaf0,#f4ecd9);border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px rgba(27,31,94,.10);color:#302719}
-.cfa-friends-dua-card h3{margin:0 0 10px;color:#1b1f5e;font-family:var(--serif);font-size:18px;font-weight:800}
-.cfa-friends-dua-card p{margin:7px 0;font-size:14px;line-height:1.8;font-weight:550}
-.cfa-friends-dua-card .dua-ending{margin-top:10px;color:#8d3a1c;font-weight:800}
-@media(max-width:600px){.cfa-friends-dua-card{padding:15px 12px;margin:15px auto 10px}.cfa-friends-dua-card h3{font-size:16px}.cfa-friends-dua-card p{font-size:13px;line-height:1.75}}
+.cfa-friends-dua-card{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:18px auto 12px;
+  padding:clamp(14px,2.4vw,22px);
+  text-align:center;
+  background:linear-gradient(145deg,#fffaf0,#f4ecd9);
+  border:1.5px solid var(--gold);
+  border-radius:14px;
+  box-shadow:0 8px 22px rgba(27,31,94,.10);
+  color:#302719;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.cfa-friends-dua-card h3{
+  margin:0 0 12px;
+  color:#1b1f5e;
+  font-family:var(--serif);
+  font-size:clamp(16px,2.2vw,20px);
+  line-height:1.5;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.cfa-friends-dua-card p{
+  margin:8px 0;
+  font-size:clamp(13px,1.55vw,15px);
+  line-height:1.85;
+  font-weight:550;
+  overflow-wrap:anywhere;
+}
+.cfa-friends-dua-card .dua-ending{margin-top:12px;color:#8d3a1c;font-weight:800}
+@media(max-width:600px){
+  .cfa-friends-dua-card{width:100%;max-width:100%;margin:15px 0 10px;padding:14px 12px;border-radius:12px}
+  .cfa-friends-dua-card h3{font-size:16px;line-height:1.5}
+  .cfa-friends-dua-card p{font-size:13px;line-height:1.8}
+}
+@media(min-width:601px){
+  .cfa-friends-dua-card{max-width:100%;padding:clamp(18px,2.2vw,26px)}
+}
 @media print{.cfa-friends-dua-card{break-inside:avoid;box-shadow:none}}
 </style>
 <div class="cfa-friends-dua-card" id="cfa-friends-dua-card" lang="bn" aria-label="বন্ধুদের জন্য দোয়া">
