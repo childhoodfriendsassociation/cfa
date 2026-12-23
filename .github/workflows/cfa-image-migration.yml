@@ -1,0 +1,35 @@
+name: Migrate CFA Google-hosted images to GitHub
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cfa-image-migration
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: github-hosted-assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Download public images and update website references
+        run: python scripts/migrate_cfa_assets.py
+      - name: Commit migrated images and page references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets index.html admin-dashboard.html member-dashboard.html
+          if git diff --cached --quiet; then
+            echo "No migration changes to commit."
+          else
+            git commit -m "Migrate CFA website images to GitHub assets"
+            git push origin github-hosted-assets
+          fi
