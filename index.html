@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 
 <title id="pageDynamicTitle">Childhood Friends Association</title>
-<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700;800&display=swap" rel="stylesheet">
 <script>
 window.__cfaEarly=fetch("https://script.google.com/macros/s/AKfycbwJTtTE3XYTGjw5nADnZDbPumt2DKuVLGx4BzWB5_yOSZPfMVb9m7GyINiBeRYaAwQ/exec",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>Array.isArray(data)?data:null).catch(error=>{console.warn("CFA early API request failed; retrying on demand.",error);return null;});
@@ -860,18 +860,12 @@ try{applyLanguageStrings();}catch(error){console.warn("CFA language initializati
 
 <script>
 (function(){
-function fileId(u){var m=(u||"").match(/\/d\/([\w-]+)/)||(u||"").match(/[?&]id=([\w-]+)/);return m?m[1]:null}
 function svg(ch,isLogo){
 var inner=isLogo?'<circle cx="50" cy="50" r="50" fill="#006a4e"/><circle cx="45" cy="50" r="22" fill="#f42a41"/>':'<circle cx="50" cy="50" r="50" fill="#006a4e"/><text x="50" y="66" font-size="46" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">'+ch+'</text>';
 return "data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+inner+'</svg>');
 }
-const CFA_LOCAL_ASSETS = {"1FJgD4Ok5r3ngr_Qk9hkSUJHRyI6X22XX": "./assets/images/member-1FJgD4Ok5r3ngr_Qk9hkSUJHRyI6X22XX.png", "1J-6-dkkBeQ5b9AeX6fq3supTllITWV6J": "./assets/images/member-1J-6-dkkBeQ5b9AeX6fq3supTllITWV6J.png", "1JX9M6oFguFV13c9gjIn25nDHqVjRk2uG": "./assets/images/member-1JX9M6oFguFV13c9gjIn25nDHqVjRk2uG.png", "1KYVj70d6ZzR7L3aU8CFh6Txd7SaRoKs0": "./assets/images/member-1KYVj70d6ZzR7L3aU8CFh6Txd7SaRoKs0.png", "1Z4w-xN9vSUtDHm41PbHW6TDB6d59yVK5": "./assets/logos/cfa-logo.png", "1ih18m7Smbmh4TvY0PX0JVFRccIyiTdEK": "./assets/images/member-1ih18m7Smbmh4TvY0PX0JVFRccIyiTdEK.png", "1rOPNf63UPAyWRfySyZoP1CDPuNi-E3Nw": "./assets/images/member-1rOPNf63UPAyWRfySyZoP1CDPuNi-E3Nw.png", "1uyJ3ApI25MlpzaO8yFJrN0FlJUlGNmvl": "./assets/images/member-1uyJ3ApI25MlpzaO8yFJrN0FlJUlGNmvl.png", "1wdhnza5ir-4AoAeeUHigSFDqTyhBRP0u": "./assets/images/member-1wdhnza5ir-4AoAeeUHigSFDqTyhBRP0u.jpg", "1y2JphiW1wKr5_t6XdsmhfcGVELrJWRqA": "./assets/images/member-1y2JphiW1wKr5_t6XdsmhfcGVELrJWRqA.png"};
-function chain(id){return CFA_LOCAL_ASSETS[id] ? [CFA_LOCAL_ASSETS[id]] : []}
 document.addEventListener("error",function(e){
 var im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.fbDone)return;
-var id=im.dataset.fbId||fileId(im.getAttribute("src"));
-var step=+(im.dataset.fbStep||0);
-if(id&&step<3){im.dataset.fbId=id;im.dataset.fbStep=step+1;im.referrerPolicy="no-referrer";im.src=chain(id)[step];return}
 im.dataset.fbDone=1;
 var logo=/logo/i.test(im.alt||"")||/association-logo|discrete-admin-avatar/.test(im.className);
 var ch=((im.alt||"?").trim().charAt(0)||"?").toUpperCase();
