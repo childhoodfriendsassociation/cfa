@@ -1,0 +1,37 @@
+name: CFA Website Asset Check
+
+on:
+  push:
+    paths:
+      - 'assets/**'
+      - '.github/workflows/cfa-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-assets:
+    name: Validate public website assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate asset types and sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find assets -type f ! -name 'README.md' -print0)
+          for file in "${files[@]}"; do
+            ext="${file##*.}"
+            ext="${ext,,}"
+            case "$ext" in
+              png|jpg|jpeg|webp|gif|svg|avif|ico) ;;
+              *) echo "Unsupported asset file type: $file"; exit 1 ;;
+            esac
+            size=$(stat -c '%s' "$file")
+            if (( size > 10485760 )); then
+              echo "Asset exceeds 10 MB: $file"
+              exit 1
+            fi
+          done
+          echo "Validated ${#files[@]} asset file(s)."
