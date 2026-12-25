@@ -2,11 +2,11 @@
   "schema_version": 2,
   "currency": "BDT",
   "source": "CFA public homepage read-only API",
-  "last_sync_utc": "2026-12-25T08:57:45Z",
-  "last_sync_dubai": "2026-12-25T12:57:45+04:00",
+  "last_sync_utc": "2026-12-25T16:32:03Z",
+  "last_sync_dubai": "2026-12-25T20:32:03+04:00",
   "freshness_max_age_minutes": 120,
-  "source_record_count": 184,
-  "transaction_rows_processed": 184,
+  "source_record_count": 107,
+  "transaction_rows_processed": 107,
   "member_count": 9,
   "shares_total": 12,
   "land_price_bdt": "9100000.00",
@@ -25,7 +25,7 @@
       "monthly": {
         "2026-02": {
           "deposited_bdt": "30000.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-03": {
           "deposited_bdt": "15000.00",
@@ -49,19 +49,19 @@
         },
         "2026-08": {
           "deposited_bdt": "130000.00",
-          "transaction_count": 3
+          "transaction_count": 2
         },
         "2026-09": {
           "deposited_bdt": "58000.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-10": {
           "deposited_bdt": "15111.73",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-11": {
           "deposited_bdt": "65221.60",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-12": {
           "deposited_bdt": "15000.00",
@@ -78,23 +78,23 @@
       "monthly": {
         "2026-07": {
           "deposited_bdt": "100000.00",
-          "transaction_count": 7
+          "transaction_count": 1
         },
         "2026-09": {
           "deposited_bdt": "100000.00",
-          "transaction_count": 4
+          "transaction_count": 1
         },
         "2026-10": {
           "deposited_bdt": "50000.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-11": {
           "deposited_bdt": "30930.90",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-12": {
           "deposited_bdt": "30754.39",
-          "transaction_count": 2
+          "transaction_count": 1
         }
       }
     },
@@ -107,27 +107,27 @@
       "monthly": {
         "2026-03": {
           "deposited_bdt": "100000.00",
-          "transaction_count": 4
+          "transaction_count": 1
         },
         "2026-07": {
           "deposited_bdt": "405000.00",
-          "transaction_count": 7
+          "transaction_count": 3
         },
         "2026-08": {
           "deposited_bdt": "499554.44",
-          "transaction_count": 4
+          "transaction_count": 3
         },
         "2026-09": {
           "deposited_bdt": "30583.83",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-10": {
           "deposited_bdt": "30750.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-11": {
           "deposited_bdt": "30750.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-12": {
           "deposited_bdt": "30750.00",
@@ -144,7 +144,7 @@
       "monthly": {
         "2026-08": {
           "deposited_bdt": "180000.00",
-          "transaction_count": 12
+          "transaction_count": 1
         }
       }
     },
@@ -157,15 +157,15 @@
       "monthly": {
         "2026-03": {
           "deposited_bdt": "60000.00",
-          "transaction_count": 2
+          "transaction_count": 1
         },
         "2026-07": {
           "deposited_bdt": "250000.00",
-          "transaction_count": 6
+          "transaction_count": 4
         },
         "2026-08": {
           "deposited_bdt": "500000.00",
-          "transaction_count": 3
+          "transaction_count": 2
         },
         "2026-09": {
           "deposited_bdt": "130000.00",
@@ -194,11 +194,11 @@
         },
         "2026-07": {
           "deposited_bdt": "290000.00",
-          "transaction_count": 8
+          "transaction_count": 4
         },
         "2026-08": {
           "deposited_bdt": "217000.00",
-          "transaction_count": 5
+          "transaction_count": 3
         },
         "2026-09": {
           "deposited_bdt": "30000.00",
@@ -206,7 +206,7 @@
         },
         "2026-10": {
           "deposited_bdt": "40000.00",
-          "transaction_count": 3
+          "transaction_count": 1
         }
       }
     },
@@ -219,7 +219,7 @@
       "monthly": {
         "2026-07": {
           "deposited_bdt": "758333.33",
-          "transaction_count": 9
+          "transaction_count": 1
         },
         "2026-09": {
           "deposited_bdt": "15000.00",
@@ -248,11 +248,11 @@
       "monthly": {
         "2026-08": {
           "deposited_bdt": "90000.00",
-          "transaction_count": 6
+          "transaction_count": 1
         },
         "2026-11": {
           "deposited_bdt": "30000.00",
-          "transaction_count": 2
+          "transaction_count": 1
         }
       }
     },
@@ -265,11 +265,11 @@
       "monthly": {
         "2026-07": {
           "deposited_bdt": "1650000.00",
-          "transaction_count": 14
+          "transaction_count": 8
         },
         "2026-08": {
           "deposited_bdt": "200000.00",
-          "transaction_count": 9
+          "transaction_count": 3
         },
         "2026-09": {
           "deposited_bdt": "-200000.00",
@@ -281,13 +281,13 @@
   "monthly_totals": {
     "2026-02": {
       "member_deposits_bdt": "30000.00",
-      "member_transaction_count": 2,
+      "member_transaction_count": 1,
       "property_payments_bdt": "0.00",
       "property_payment_count": 0
     },
     "2026-03": {
       "member_deposits_bdt": "175000.00",
-      "member_transaction_count": 7,
+      "member_transaction_count": 3,
       "property_payments_bdt": "0.00",
       "property_payment_count": 0
     },
@@ -311,37 +311,37 @@
     },
     "2026-07": {
       "member_deposits_bdt": "3693333.33",
-      "member_transaction_count": 55,
+      "member_transaction_count": 25,
       "property_payments_bdt": "3958333.33",
       "property_payment_count": 17
     },
     "2026-08": {
       "member_deposits_bdt": "1816554.44",
-      "member_transaction_count": 42,
+      "member_transaction_count": 15,
       "property_payments_bdt": "1800000.00",
       "property_payment_count": 13
     },
     "2026-09": {
       "member_deposits_bdt": "163583.83",
-      "member_transaction_count": 14,
+      "member_transaction_count": 9,
       "property_payments_bdt": "180000.00",
       "property_payment_count": 1
     },
     "2026-10": {
       "member_deposits_bdt": "180861.73",
-      "member_transaction_count": 11,
+      "member_transaction_count": 6,
       "property_payments_bdt": "181000.00",
       "property_payment_count": 2
     },
     "2026-11": {
       "member_deposits_bdt": "201902.50",
-      "member_transaction_count": 10,
+      "member_transaction_count": 6,
       "property_payments_bdt": "200000.00",
       "property_payment_count": 1
     },
     "2026-12": {
       "member_deposits_bdt": "91504.39",
-      "member_transaction_count": 5,
+      "member_transaction_count": 4,
       "property_payments_bdt": "0.00",
       "property_payment_count": 0
     }
