@@ -151,8 +151,8 @@ function cfaPrintShell(title,body){
  .foot{margin-top:10px;border-top:1px solid #ccc;padding-top:5px;display:flex;justify-content:space-between;gap:8px;color:#666;font-size:8px}
  @page{size:A4 portrait;margin:14mm}@media print{html,body{width:100%;margin:0;padding:0;background:#fff}.sheet{max-width:none;padding:0}.brand,.title,.kpis,.meta,.note,.stamp-wrap,.foot{break-inside:avoid;page-break-inside:avoid}table{page-break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:6px;font-size:9px}}
  @media(max-width:600px){.sheet{padding:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1{font-size:16px}}
- </style></head><body><main class="sheet">'+body+'</main><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\\/script></body></html>';
- const w=window.open('','_blank','width=1100,height=900');if(!w){alert('Print window blocked. Browser pop-up allow করুন।');return;}w.document.open();w.document.write(html);w.document.close();w.focus();
+ </style></head><body><main class="sheet">'+body+'</main></body></html>';
+ const w=window.open('','_blank','width=1100,height=900');if(!w){alert('Print window blocked. Browser pop-up allow করুন।');return;}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){console.error('CFA print dialog failed',e);}},500);
 }
 function printMemberStatement(){
  if(!activeKey)return;const m=members.find(x=>x.key===activeKey);if(!m)return;
