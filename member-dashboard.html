@@ -142,7 +142,7 @@ $('membersTab').addEventListener('click',()=>{ $('membersTab').classList.add('ac
 $('propertyTab').addEventListener('click',()=>{ $('propertyTab').classList.add('active');$('membersTab').classList.remove('active');$('propertyTab').setAttribute('aria-selected','true');$('membersTab').setAttribute('aria-selected','false');$('memberCards').classList.add('hidden');$('statement').classList.add('hidden');activeKey='';$('propertyPanel').classList.remove('hidden');});
 function cfaPrintShell(title,body){
  const logo=new URL('./assets/logos/cfa-logo.png',window.location.href).href;
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(title)+'</title><style>
+ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(title)}</title><style>
  *{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#20243a;font:11px Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sheet{max-width:1000px;margin:0 auto;padding:8px}.brand{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;border-bottom:2px solid #d4a73a;padding:0 0 8px}.brand img{width:48px;height:48px;object-fit:contain;border:1.5px solid #d4a73a;border-radius:50%;padding:2px}.brand h1{font:800 18px Georgia,serif;color:#171b50;margin:0 0 3px}.brand p{font-size:10px;color:#555;margin:0}.title{text-align:center;margin:10px 0 8px}.title h2{font-size:16px;color:#171b50;margin:0 0 3px}.title p{font-size:9px;color:#555;margin:0}
  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.kpi{border:1px solid #cfc7b8;padding:9px;border-radius:4px;background:#fffdf8;min-width:0}.kpi span{display:block;color:#555;font-size:9px}.kpi strong{display:block;font-size:13px;margin-top:4px;color:#171b50;overflow-wrap:anywhere}
@@ -151,7 +151,7 @@ function cfaPrintShell(title,body){
  .foot{margin-top:10px;border-top:1px solid #ccc;padding-top:5px;display:flex;justify-content:space-between;gap:8px;color:#666;font-size:8px}
  @page{size:A4 portrait;margin:14mm}@media print{html,body{width:100%;margin:0;padding:0;background:#fff}.sheet{max-width:none;padding:0}.brand,.title,.kpis,.meta,.note,.stamp-wrap,.foot{break-inside:avoid;page-break-inside:avoid}table{page-break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:6px;font-size:9px}}
  @media(max-width:600px){.sheet{padding:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1{font-size:16px}}
- </style></head><body><main class="sheet">'+body+'</main></body></html>';
+ </style></head><body><main class="sheet">${body}</main></body></html>`;
  const w=window.open('','_blank','width=1100,height=900');if(!w){alert('Print window blocked. Browser pop-up allow করুন।');return;}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){console.error('CFA print dialog failed',e);}},500);
 }
 function printMemberStatement(){
