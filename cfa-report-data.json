@@ -2,19 +2,19 @@
   "schema_version": 2,
   "currency": "BDT",
   "source": "CFA public homepage read-only API",
-  "last_sync_utc": "2026-12-27T07:08:37Z",
-  "last_sync_dubai": "2026-12-27T11:08:37+04:00",
+  "last_sync_utc": "2026-12-27T14:30:00Z",
+  "last_sync_dubai": "2026-12-27T18:30:00+04:00",
   "freshness_max_age_minutes": 120,
-  "source_record_count": 107,
-  "transaction_rows_processed": 107,
+  "source_record_count": 108,
+  "transaction_rows_processed": 108,
   "member_count": 9,
   "shares_total": 12,
   "land_price_bdt": "9100000.00",
   "member_target_total_bdt": "9099999.99",
   "member_deposited_total_bdt": "6412740.22",
   "member_remaining_due_total_bdt": "2687259.77",
-  "property_paid_total_bdt": "6319333.33",
-  "fund_balance_bdt": "93406.89",
+  "property_paid_total_bdt": "6412740.22",
+  "fund_balance_bdt": "0.00",
   "members": {
     "awal": {
       "name": "আবদুল আউয়াল",
@@ -342,8 +342,8 @@
     "2026-12": {
       "member_deposits_bdt": "91504.39",
       "member_transaction_count": 4,
-      "property_payments_bdt": "0.00",
-      "property_payment_count": 0
+      "property_payments_bdt": "93406.89",
+      "property_payment_count": 1
     }
   },
   "sync_note": "Read-only public data only. Aggregates only; individual references, bank details, credentials and admin data are excluded. A report older than freshness_max_age_minutes must be marked STALE."
